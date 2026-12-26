@@ -66,6 +66,12 @@
       --tab-bar-height: 38px;
       --tab-pad-y: 7px;
       --tab-pad-x: 12px;
+      --prod-img-box-w: 50%;
+      --prod-img-box-h: 384px;
+      --prod-details-box-w: 50%;
+      --prod-details-box-h: 384px;
+      --prod-img-inner-scale: 1;
+      --prod-box-gap: 24px;
     }
 
   /* ==========================================================================
@@ -561,6 +567,10 @@
       min-height: var(--tab-bar-height, 38px);
       display: flex;
       align-items: center;
+      width: 100%;
+    }
+    #headerRow2Inner {
+      width: 100%;
     }
     .top-nav-tab {
       padding: var(--tab-pad-y, 7px) var(--tab-pad-x, 12px);
@@ -765,12 +775,194 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
       background: var(--accent); border: 2px solid #ffffff; box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.65); cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.18);
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.9);
+    }
+    .omega-price-slider {
+      transition: none !important;
+      touch-action: pan-y;
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--bg-primary); }
     ::-webkit-scrollbar-thumb { background: var(--border-crisp); border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  
+    /* Product Detail Tabs (Specifications, Details, Q&A, Reviews, Drivers & Software) */
+    .omega-detail-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-crisp);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .omega-detail-tab-btn {
+      position: relative;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: 1px solid var(--border-crisp);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+    .omega-detail-tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: rgba(var(--accent-rgb), 0.12);
+    }
+    .omega-detail-tab-btn.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.35);
+    }
+    /* Product Page Smooth Resize & Image Fit Controls */
+    .omega-smooth-slider {
+      transition: none !important;
+      touch-action: pan-y;
+    }
+    .omega-prod-detail-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--prod-box-gap, 24px);
+      align-items: flex-start;
+    }
+    .omega-prod-detail-grid:not(.no-separation) {
+      background: transparent !important;
+      border-color: transparent !important;
+      padding: 0 !important;
+    }
+    .omega-prod-detail-grid:not(.no-separation) .omega-prod-img-col,
+    .omega-prod-detail-grid:not(.no-separation) .omega-prod-details-col {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--card-radius) !important;
+      padding: 1.25rem;
+    }
+    .omega-prod-detail-grid.no-separation {
+      gap: 0 !important;
+    }
+    .omega-prod-detail-grid.no-separation #detailMainStage {
+      border-right: none !important;
+      border-top-right-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+    }
+    .omega-prod-detail-grid.no-separation .omega-prod-details-col {
+      padding-left: 1rem !important;
+    }
+    @media (min-width: 1024px) {
+      body:not(.mobile-view-active) .omega-prod-detail-grid {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      body:not(.mobile-view-active) .omega-prod-img-col {
+        width: var(--prod-img-box-w, 50%);
+        flex: 0 0 var(--prod-img-box-w, 50%);
+        min-width: 0;
+      }
+      body:not(.mobile-view-active) .omega-prod-details-col {
+        width: var(--prod-details-box-w, 50%);
+        flex: 1 1 var(--prod-details-box-w, 50%);
+        min-width: 0;
+        min-height: var(--prod-details-box-h, 384px);
+      }
+    }
+    #detailMainStage {
+      height: var(--prod-img-box-h, 384px) !important;
+      overflow: hidden;
+      position: relative;
+    }
+    #detailMainStage .detail-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 9, 12, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    #detailMainStage:hover .detail-nav-arrow {
+      opacity: 1;
+      visibility: visible;
+    }
+    #detailMainStage .detail-nav-arrow:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    #detailMainStage .detail-thumbs-strip {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: rgba(9, 9, 12, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: calc(100% - 24px);
+      overflow-x: auto;
+    }
+    #detailMainStage .detail-thumb-item {
+      width: 68px;
+      height: 68px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.82;
+      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    #detailMainStage .detail-thumb-item:hover,
+    #detailMainStage .detail-thumb-item.is-active {
+      opacity: 1;
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+    #detailMainStage .detail-inner-media {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(var(--prod-img-inner-scale, 1));
+      transform-origin: center center;
+      will-change: transform;
+      transition: none !important;
+      cursor: zoom-in;
+    }
   </style>
 </head>
 <!-- ==========================================================================
@@ -1800,6 +1992,86 @@
 
       <!-- TAB 5: PRODUCTS -->
       <div id="ownerPanel-products" class="hidden space-y-5">
+        <!-- Product Page Image & Details Box Smooth Sliders -->
+        <div class="p-4 rounded-xl border accent-border accent-soft-bg space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold uppercase accent-text">📐 Product Page Box &amp; Image Size</div>
+              <div class="text-[10px] text-sub">Smooth sliders for Image Box, Details Box &amp; inner image fit</div>
+            </div>
+            <button type="button" onclick="resetProductPageBoxSizes()" class="px-2.5 py-1 rounded-lg border theme-border theme-surface hover-accent font-bold text-[10px] uppercase">Reset</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t theme-border">
+            <div>
+              <div class="flex justify-between text-[10px] uppercase mb-1">
+                <span>Image Box Width</span>
+                <span id="prodImgBoxWLabel" class="accent-text font-bold">50%</span>
+              </div>
+              <input type="range" id="prodImgBoxWSlider" min="25" max="80" step="1" value="50" oninput="updateProductPageBoxSizes('imgW', this.value)" class="w-full omega-smooth-slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] uppercase mb-1">
+                <span>Image Box Height</span>
+                <span id="prodImgBoxHLabel" class="accent-text font-bold">384px</span>
+              </div>
+              <input type="range" id="prodImgBoxHSlider" min="200" max="720" step="2" value="384" oninput="updateProductPageBoxSizes('imgH', this.value)" class="w-full omega-smooth-slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] uppercase mb-1">
+                <span>Details Box Width</span>
+                <span id="prodDetailsBoxWLabel" class="accent-text font-bold">50%</span>
+              </div>
+              <input type="range" id="prodDetailsBoxWSlider" min="20" max="75" step="1" value="50" oninput="updateProductPageBoxSizes('detW', this.value)" class="w-full omega-smooth-slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] uppercase mb-1">
+                <span>Details Box Height</span>
+                <span id="prodDetailsBoxHLabel" class="accent-text font-bold">384px</span>
+              </div>
+              <input type="range" id="prodDetailsBoxHSlider" min="200" max="800" step="2" value="384" oninput="updateProductPageBoxSizes('detH', this.value)" class="w-full omega-smooth-slider" />
+            </div>
+            <div class="sm:col-span-2 pt-1 border-t theme-border">
+              <div class="flex justify-between text-[10px] uppercase mb-1">
+                <span>Image Fit / Size Inside Box</span>
+                <span id="prodImgInnerSizeLabel" class="accent-text font-bold">100%</span>
+              </div>
+              <input type="range" id="prodImgInnerSizeSlider" min="40" max="220" step="1" value="100" oninput="updateProductPageBoxSizes('imgScale', this.value)" class="w-full omega-smooth-slider" />
+            </div>
+            <div class="sm:col-span-2 pt-2 border-t theme-border flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase text-main">Image &amp; Details Box Separation</div>
+                <div class="text-[10px] text-sub">Turn gap/border separation between Image Box &amp; Details Box ON or OFF</div>
+              </div>
+              <button type="button" id="toggleProdBoxSeparationBtn" onclick="toggleProductBoxSeparation()" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold uppercase accent-bg">ON</button>
+            </div>
+            <div class="sm:col-span-2 pt-1">
+              <div class="flex justify-between text-[10px] uppercase mb-1">
+                <span>Gap Between Image &amp; Details Box</span>
+                <span id="prodBoxGapLabel" class="accent-text font-bold">24px</span>
+              </div>
+              <input type="range" id="prodBoxGapSlider" min="0" max="80" step="1" value="24" oninput="updateProductPageBoxSizes('boxGap', this.value)" class="w-full omega-smooth-slider" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Page Discount ON/OFF Option -->
+        <div class="p-4 rounded-xl border accent-border accent-soft-bg flex items-center justify-between gap-2 font-mono text-xs">
+          <div>
+            <div class="font-bold uppercase accent-text">🏷️ Product Page Discount Badge</div>
+            <div class="text-[10px] text-sub">Turn discount badge &amp; strikethrough price ON or OFF on product page</div>
+          </div>
+          <button type="button" id="toggleProductPageDiscountBtn" onclick="toggleProductPageDiscount()" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold uppercase accent-bg">ON</button>
+        </div>
+
+        <!-- Home Page Product In Stock ON/OFF Option -->
+        <div class="p-4 rounded-xl border accent-border accent-soft-bg flex items-center justify-between gap-2 font-mono text-xs">
+          <div>
+            <div class="font-bold uppercase accent-text">📦 Home Page Product In Stock Badge</div>
+            <div class="text-[10px] text-sub">Turn IN STOCK badge ON or OFF on home page product cards</div>
+          </div>
+          <button type="button" id="toggleHomeProductStockBtn" onclick="toggleHomeProductStock()" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold uppercase accent-bg">ON</button>
+        </div>
+
         <!-- Home Page Product Count Option -->
         <div class="p-4 rounded-xl border accent-border accent-soft-bg space-y-2.5 font-mono text-xs">
           <div class="flex items-center justify-between gap-2">
@@ -1854,11 +2126,15 @@
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
-            <select id="prodFormInStock" class="px-3 py-2 rounded-lg border theme-border theme-surface font-bold">
-              <option value="instock">● IN STOCK</option>
-              <option value="outofstock">● OUT OF STOCK</option>
-              <option value="blank">○ BLANK</option>
-            </select>
+            <div class="flex flex-col gap-1.5">
+              <select id="prodFormInStock" onchange="const ct=document.getElementById('prodFormCustomStockText'); if(ct) ct.classList.toggle('hidden', this.value!=='custom');" class="px-3 py-2 rounded-lg border theme-border theme-surface font-bold">
+                <option value="instock">● IN STOCK</option>
+                <option value="outofstock">● OUT OF STOCK</option>
+                <option value="blank">○ BLANK</option>
+                <option value="custom">✎ CUSTOM</option>
+              </select>
+              <input id="prodFormCustomStockText" type="text" placeholder="Custom stock text..." class="hidden px-3 py-2 rounded-lg border theme-border theme-surface focus-accent" />
+            </div>
             <div class="flex gap-1.5">
               <input id="prodFormQuickColorName" type="text" placeholder="Color name..." class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent" />
               <input id="prodFormQuickColorHex" type="color" value="#FF6B00" class="w-9 h-9 rounded-lg border theme-border theme-surface cursor-pointer p-0.5" />
@@ -1876,7 +2152,10 @@
               </label>
             </div>
           </div>
-          <input id="prodFormYoutubeUrl" type="text" placeholder="YouTube Video Link..." class="w-full px-3 py-2 rounded-lg border theme-border theme-surface font-mono text-xs focus-accent" />
+          <div class="flex gap-1.5">
+            <input id="prodFormYoutubeUrl" type="text" placeholder="YouTube Video Link..." class="flex-1 min-w-0 px-3 py-2 rounded-lg border theme-border theme-surface font-mono text-xs focus-accent" />
+            <button type="button" onclick="const el=document.getElementById('prodFormYoutubeUrl'); if(el) el.value='';" title="Remove video" class="px-3 py-2 rounded-lg border theme-border theme-surface text-red-500 font-mono text-[10px] font-bold uppercase hover-accent shrink-0">Remove</button>
+          </div>
           <div class="p-3 rounded-xl border theme-border theme-surface space-y-2 font-mono text-xs">
             <div class="text-[10px] font-bold uppercase accent-text">⚙ Configure Product Tabs</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1942,7 +2221,7 @@
 
   <!-- MODAL: INLINE QUICK EDIT POPUP -->
   <div id="inlineQuickEditModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="max-w-lg w-full max-h-[90vh] overflow-y-auto dynamic-radius border theme-border theme-surface p-6 shadow-2xl relative space-y-4">
+    <div class="max-w-[1024px] w-full max-h-[90vh] overflow-y-auto dynamic-radius border theme-border theme-surface p-6 shadow-2xl relative space-y-4">
       <button onclick="closeInlineQuickEditModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg border theme-border theme-secondary font-mono text-xs hover-accent">✕</button>
       <div class="font-mono text-[10px] accent-text font-bold uppercase tracking-widest">⚡ INSTANT INLINE EDITOR</div>
       <h3 id="inlineEditModalTitle" class="font-display font-bold text-xl">Edit Item</h3>
@@ -2092,7 +2371,7 @@
     }
     function getProductStockState(p) {
       if (!p) return "instock";
-      if (p.stockStatus === "blank" || p.stockStatus === "outofstock" || p.stockStatus === "instock") return p.stockStatus;
+      if (p.stockStatus === "blank" || p.stockStatus === "outofstock" || p.stockStatus === "instock" || p.stockStatus === "custom") return p.stockStatus;
       return p.inStock === false ? "outofstock" : "instock";
     }
     function isProductPurchasable(p) { return getProductStockState(p) !== "outofstock"; }
@@ -2232,6 +2511,15 @@
       communityText: "Join Our Community",
       allCategoryLabel: "All Product",
       showAllBoxInCatalog: true,
+      showProductPageDiscount: true,
+      showHomeProductStock: true,
+      prodImgBoxWidth: 50,
+      prodImgBoxHeight: 384,
+      prodDetailsBoxWidth: 50,
+      prodDetailsBoxHeight: 384,
+      prodImgInnerSize: 100,
+      prodBoxSeparation: true,
+      prodBoxGap: 24,
       relatedProductsEnabled: true,
       relatedProductsTitle: "Related Hardware & Gear",
       relatedProductsCount: 4,
@@ -2319,7 +2607,7 @@
     let secondWindowState = { active: false, mode: "tab", title: "All Product", roadmap: [{ label: "Home", action: "home" }] };
     let activeHeroSliceIdx = 0;
     let cart = [], wishlist = [], compareList = [], activeCustomer = null, productFootsteps = [];
-    let activeDetailTab = "specs", activeDetailProductId = null, detailQty = 1, selectedDetailColorIdx = 0;
+    let activeDetailTab = "specs", activeDetailProductId = null, detailQty = 1, selectedDetailColorIdx = 0, selectedDetailSwitchIdx = 0;
     let isRestoringHistoryState = false;
 
     function slugifyUrlSegment(str) { return String(str || "").trim().toLowerCase().replace(/[^a-z0-9:_-]+/g, "-").replace(/^-+|-+$/g, "") || "view"; }
@@ -2373,7 +2661,7 @@
       const clean = url.trim();
       if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(clean) || clean.startsWith("data:video/")) return clean;
       const id = extractYouTubeVideoId(clean);
-      return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : "";
+      return id ? `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1` : "";
     }
     function getDefaultProductTabsConfig() {
       return {
@@ -2392,8 +2680,48 @@
     }
 
     function saveState() {
+      const sanitizedProducts = catalogProducts.map((p) => {
+        const clone = { ...p };
+        if (Array.isArray(p.customImages)) {
+          clone.customImages = p.customImages.map((img, i) => {
+            if (typeof img === "string" && img.startsWith("data:")) {
+              const key = `prod_img_${p.id}_${i}`;
+              saveMediaBlob(key, img);
+              return `idb:${key}`;
+            }
+            return img;
+          });
+        }
+        if (Array.isArray(p.customVideos)) {
+          clone.customVideos = p.customVideos.map((vid, i) => {
+            if (typeof vid === "string" && vid.startsWith("data:")) {
+              const key = `prod_vid_${p.id}_${i}`;
+              saveMediaBlob(key, vid);
+              return `idb:${key}`;
+            }
+            return vid;
+          });
+        }
+        if (Array.isArray(p.colors)) {
+          clone.colors = p.colors.map((c, i) => {
+            const cClone = { ...c };
+            if (typeof c.image === "string" && c.image.startsWith("data:")) {
+              const key = `prod_col_img_${p.id}_${i}`;
+              saveMediaBlob(key, c.image);
+              cClone.image = `idb:${key}`;
+            }
+            if (typeof c.video === "string" && c.video.startsWith("data:")) {
+              const key = `prod_col_vid_${p.id}_${i}`;
+              saveMediaBlob(key, c.video);
+              cClone.video = `idb:${key}`;
+            }
+            return cClone;
+          });
+        }
+        return clone;
+      });
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ownerConfig, catalogProducts }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ownerConfig, catalogProducts: sanitizedProducts }));
       } catch (e) {
         showToast("Storage notice: Use smaller images or video files");
       }
@@ -2473,6 +2801,59 @@
         }
       }
       if (anySliceRestored) renderHeroSlantedSlices();
+
+      let anyProductMediaRestored = false;
+      for (let p of catalogProducts) {
+        if (Array.isArray(p.customImages)) {
+          for (let i = 0; i < p.customImages.length; i++) {
+            const val = p.customImages[i];
+            if (typeof val === "string" && val.startsWith("idb:")) {
+              const blob = await getMediaBlob(val.slice(4));
+              if (blob) {
+                p.customImages[i] = typeof blob === "string" ? blob : URL.createObjectURL(blob);
+                anyProductMediaRestored = true;
+              }
+            }
+          }
+        }
+        if (Array.isArray(p.customVideos)) {
+          for (let i = 0; i < p.customVideos.length; i++) {
+            const val = p.customVideos[i];
+            if (typeof val === "string" && val.startsWith("idb:")) {
+              const blob = await getMediaBlob(val.slice(4));
+              if (blob) {
+                p.customVideos[i] = typeof blob === "string" ? blob : URL.createObjectURL(blob);
+                anyProductMediaRestored = true;
+              }
+            }
+          }
+        }
+        if (Array.isArray(p.colors)) {
+          for (let i = 0; i < p.colors.length; i++) {
+            const c = p.colors[i];
+            if (typeof c.image === "string" && c.image.startsWith("idb:")) {
+              const blob = await getMediaBlob(c.image.slice(4));
+              if (blob) {
+                c.image = typeof blob === "string" ? blob : URL.createObjectURL(blob);
+                anyProductMediaRestored = true;
+              }
+            }
+            if (typeof c.video === "string" && c.video.startsWith("idb:")) {
+              const blob = await getMediaBlob(c.video.slice(4));
+              if (blob) {
+                c.video = typeof blob === "string" ? blob : URL.createObjectURL(blob);
+                anyProductMediaRestored = true;
+              }
+            }
+          }
+        }
+      }
+      if (anyProductMediaRestored) {
+        renderProducts(false);
+        if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+          openProductDetailView(activeDetailProductId, false, true);
+        }
+      }
     }
 
     function resetAllDefaults() {
@@ -2552,6 +2933,12 @@
       r.style.setProperty("--tab-bar-height", `${ownerConfig.topTabBarHeight !== undefined ? ownerConfig.topTabBarHeight : 38}px`);
       r.style.setProperty("--tab-pad-y", `${ownerConfig.topTabPadY !== undefined ? ownerConfig.topTabPadY : 7}px`);
       r.style.setProperty("--tab-pad-x", `${ownerConfig.topTabPadX !== undefined ? ownerConfig.topTabPadX : 12}px`);
+      r.style.setProperty("--prod-img-box-w", `${ownerConfig.prodImgBoxWidth !== undefined ? ownerConfig.prodImgBoxWidth : 50}%`);
+      r.style.setProperty("--prod-img-box-h", `${ownerConfig.prodImgBoxHeight !== undefined ? ownerConfig.prodImgBoxHeight : 384}px`);
+      r.style.setProperty("--prod-details-box-w", `${ownerConfig.prodDetailsBoxWidth !== undefined ? ownerConfig.prodDetailsBoxWidth : 50}%`);
+      r.style.setProperty("--prod-details-box-h", `${ownerConfig.prodDetailsBoxHeight !== undefined ? ownerConfig.prodDetailsBoxHeight : 384}px`);
+      r.style.setProperty("--prod-img-inner-scale", String((ownerConfig.prodImgInnerSize !== undefined ? ownerConfig.prodImgInnerSize : 100) / 100));
+      r.style.setProperty("--prod-box-gap", `${ownerConfig.prodBoxGap !== undefined ? ownerConfig.prodBoxGap : 24}px`);
 
       const customBg = (ownerConfig.customBackground || "").trim();
       const bgLayer = document.getElementById("customBgBackdropLayer");
@@ -2803,12 +3190,12 @@
     function getSliceDisplayData(slice) {
       if (slice.mode === "product") {
         const prod = catalogProducts.find(p => p.id === slice.target) || catalogProducts[0];
-        return { mode: "product", targetId: prod.id, brandOrCat: prod.brand, title: slice.title || prod.name, subtitle: slice.subtitle || prod.description, badge: slice.badge || prod.code, priceText: formatPriceBDT(prod.priceBDT), category: prod.category, customImage: slice.customImage || (prod.customImages && prod.customImages[0]) || "" };
+        return { mode: "product", targetId: prod.id, brandOrCat: prod.brand, title: (slice.title || "").trim(), subtitle: (slice.subtitle || "").trim(), badge: (slice.badge || "").trim(), priceText: formatPriceBDT(prod.priceBDT), category: prod.category, customImage: slice.customImage || (prod.customImages && prod.customImages[0]) || "" };
       } else {
         const brandName = slice.target || "Epomaker";
         const brandProds = catalogProducts.filter(p => p.brand === brandName);
         const repProd = brandProds[0] || catalogProducts[0];
-        return { mode: "brand", targetBrand: brandName, brandOrCat: `${brandProds.length} MODELS`, title: slice.title || `${brandName.toUpperCase()} SERIES`, subtitle: slice.subtitle || `Official ${brandName} Hardware Collection`, badge: slice.badge || "BRAND", priceText: repProd ? `From ${formatPriceBDT(Math.min(...brandProds.map(x => x.priceBDT)))}` : "", category: repProd ? repProd.category : "keyboards", customImage: slice.customImage || (repProd && repProd.customImages && repProd.customImages[0]) || "" };
+        return { mode: "brand", targetBrand: brandName, brandOrCat: `${brandProds.length} MODELS`, title: (slice.title || "").trim(), subtitle: (slice.subtitle || "").trim(), badge: (slice.badge || "").trim(), priceText: repProd ? `From ${formatPriceBDT(Math.min(...brandProds.map(x => x.priceBDT)))}` : "", category: repProd ? repProd.category : "keyboards", customImage: slice.customImage || (repProd && repProd.customImages && repProd.customImages[0]) || "" };
       }
     }
 
@@ -2835,7 +3222,7 @@
         const isActive = idx === activeHeroSliceIdx;
         const info = getSliceDisplayData(slice);
         const numTag = String(idx + 1).padStart(2, "0");
-        const cleanBadge = (info.badge || "").replace(/^\d+\s*\/\/\s*/i, "").trim() || (info.mode === "brand" ? "BRAND" : "UNIT");
+        const cleanBadge = (info.badge || "").replace(/^\d+\s*\/\/\s*/i, "").trim();
         const hasFullBgPhoto = Boolean(info.customImage && !isVideoUrl(info.customImage));
 
         return `
@@ -2852,7 +3239,7 @@
             `}
             <div class="slanted-slice-inner">
               <div class="slice-top-badge-bar slice-hover-only">
-                <span class="px-2 py-0.5 rounded accent-bg font-mono text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">${cleanBadge}</span>
+                ${cleanBadge ? `<span class="px-2 py-0.5 rounded accent-bg font-mono text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">${cleanBadge}</span>` : `<span></span>`}
                 ${isOwnerUnlocked ? `
                   <button onclick="event.stopPropagation(); openInlineSliceEditor(${idx});" title="Edit Slice #${numTag}"
                     class="px-2 py-0.5 rounded bg-black/80 text-white border border-white/30 font-mono text-[9px] font-bold hover:scale-105 shrink-0">
@@ -2861,14 +3248,10 @@
                 ` : ""}
               </div>
               <div class="slice-expanded-body slice-hover-only">
-                <div class="font-mono text-[10px] text-amber-300 font-bold uppercase mb-0.5">${info.brandOrCat}</div>
-                <h3 class="font-display font-bold text-base sm:text-xl leading-tight mb-1 truncate text-white drop-shadow">${info.title}</h3>
-                <p class="text-[11px] line-clamp-1 mb-2.5 text-zinc-200">${info.subtitle}</p>
-                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/25 font-mono text-xs">
-                  <span class="font-bold text-white">${info.priceText}</span>
-                  <span class="px-2.5 py-1 rounded-lg accent-bg font-bold text-[10px] uppercase">
-                    ${info.mode === 'product' ? 'Inspect Unit →' : `Explore ${info.targetBrand} →`}
-                  </span>
+                ${info.title ? `<h3 class="font-display font-bold text-base sm:text-xl leading-tight mb-1 truncate text-white drop-shadow">${info.title}</h3>` : ""}
+                ${info.subtitle ? `<p class="text-[11px] line-clamp-1 mb-2.5 text-zinc-200">${info.subtitle}</p>` : ""}
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/25 font-mono text-xs">
+                  ${info.mode === 'product' ? '' : `<span class="px-2.5 py-1 rounded-lg accent-bg font-bold text-[10px] uppercase">Explore ${info.targetBrand} →</span>`}
                 </div>
               </div>
             </div>
@@ -2885,7 +3268,7 @@
       openInlineQuickEditModal(`Edit Showcase Slice #${idx + 1}`, `
         <div>
           <label class="block text-[10px] text-muted-custom uppercase mb-1">Slice Target Mode</label>
-          <select id="iqSliceMode" onchange="toggleInlineSliceTargetSelect()" class="w-full px-3 py-2 rounded-lg border theme-border theme-secondary focus-accent">
+          <select id="iqSliceMode" onchange="toggleInlineSliceTargetSelect(${idx})" class="w-full px-3 py-2 rounded-lg border theme-border theme-secondary focus-accent">
             <option value="brand" ${sl.mode === 'brand' ? 'selected' : ''}>Brand Spotlight</option>
             <option value="product" ${sl.mode === 'product' ? 'selected' : ''}>Specific Product</option>
           </select>
@@ -2946,12 +3329,15 @@
       reader.readAsDataURL(file);
     }
 
-    function toggleInlineSliceTargetSelect() {
+    function toggleInlineSliceTargetSelect(idx) {
+      const targetIdx = typeof idx === "number" ? idx : window._activeInlineSliceIdx;
+      const sl = ownerConfig.heroSlices[targetIdx];
       const mode = document.getElementById("iqSliceMode").value;
       const el = document.getElementById("iqSliceTarget");
+      if (!el) return;
       el.innerHTML = mode === "brand"
-        ? getAllBrands().map(b => `<option value="${b}">${b}</option>`).join("")
-        : catalogProducts.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+        ? getAllBrands().map(b => `<option value="${b}" ${sl && sl.mode === "brand" && sl.target === b ? "selected" : ""}>${b}</option>`).join("")
+        : catalogProducts.map(p => `<option value="${p.id}" ${sl && sl.mode === "product" && sl.target === p.id ? "selected" : ""}>${p.name}</option>`).join("");
     }
 
     function saveInlineSliceEdit(idx) {
@@ -3234,6 +3620,7 @@
       const tabAlign = ownerConfig.topTabAlignment || "left";
       const navAlignClass = tabAlign === "center" ? "justify-center" : (tabAlign === "right" ? "justify-end" : "justify-start");
       const navWidthClass = (sPos === "header2" && !isMobilePreviewMode) ? "flex-1" : "w-full";
+      row2Inner.className = `max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center ${navAlignClass} gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible`;
       const enabledTabs = (ownerConfig.topTabs || []).filter(t => t.enabled !== false);
       function renderSubTabsRecursive(items, level = 1) {
         if (!Array.isArray(items) || !items.length) return "";
@@ -3261,7 +3648,7 @@
       }
 
       row2Inner.innerHTML = `
-        <nav class="flex items-center ${navAlignClass} gap-1 flex-nowrap sm:flex-wrap font-mono overflow-x-auto sm:overflow-visible ${navWidthClass} pb-0.5 sm:pb-0">
+        <nav style="justify-content: ${tabAlign === 'center' ? 'center' : (tabAlign === 'right' ? 'flex-end' : 'flex-start')};" class="flex items-center ${navAlignClass} gap-1 flex-nowrap sm:flex-wrap font-mono overflow-x-auto sm:overflow-visible ${navWidthClass} pb-0.5 sm:pb-0">
           ${enabledTabs.map(tab => {
             const hasSub = Array.isArray(tab.subTabs) && tab.subTabs.length > 0;
             return `
@@ -3352,7 +3739,7 @@
     }
     function renderFooterSocials() {
       document.getElementById("footerSocialIcons").innerHTML = getSocialIconsList().map(it =>
-        `<a href="${it.url}" target="_blank" rel="noopener noreferrer" title="${it.name}" class="w-8 h-8 rounded-xl border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center">${it.svg}</a>`
+        `<a href="${it.url}" target="_blank" rel="noopener noreferrer" title="${it.name}" class="blink-social-btn w-9 h-9 rounded-xl border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center">${it.svg}</a>`
       ).join("");
     }
     function applyContactContent() {
@@ -3414,7 +3801,7 @@
       const purchasable = stockState !== "outofstock";
       const hasCustomMedia = p.customImages && p.customImages.length > 0;
       const mediaPreview = hasCustomMedia ? `<img src="${p.customImages[0]}" alt="${p.name}" class="max-h-full max-w-full object-contain rounded-lg" />` : getHardwareSVG(p.category, 0, p.colors?.[0]?.hex);
-      const stockBadge = stockState === "instock" ? `<div class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-500"><span class="instock-blink-dot"></span><span>IN STOCK</span></div>` : stockState === "outofstock" ? `<div class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-red-500"><span>● OUT</span></div>` : "";
+      const stockBadge = ownerConfig.showHomeProductStock === false ? "" : (stockState === "instock" ? `<div class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-500"><span class="instock-blink-dot"></span><span>IN STOCK</span></div>` : stockState === "outofstock" ? `<div class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-red-500"><span>● OUT</span></div>` : stockState === "custom" ? `<div class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold accent-text"><span>● ${(p.customStockText || "CUSTOM").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span></div>` : "");
       return `
         <article id="card-${p.id}" onclick="animateAndOpenProduct('${p.id}')" class="product-card ${animate ? 'product-animate-in' : ''} cursor-pointer dynamic-radius border theme-surface p-3.5 sm:p-4 flex flex-col justify-between group relative overflow-hidden">
           <div>
@@ -3423,16 +3810,16 @@
                 <span class="px-2 py-0.5 rounded-md accent-soft-bg accent-text font-bold uppercase truncate">${p.brand}</span>
                 ${p.discountPercent > 0 ? `<span class="px-1.5 py-0.5 rounded-md accent-bg font-bold">-${p.discountPercent}%</span>` : ""}
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="event.stopPropagation(); toggleWishlist('${p.id}');" class="w-6 h-6 rounded-lg border theme-border theme-secondary flex items-center justify-center ${isSaved ? 'accent-text accent-border' : 'text-sub'}">${isSaved ? "♥" : "♡"}</button>
-                <button type="button" onclick="event.stopPropagation(); toggleCompare('${p.id}');" class="w-6 h-6 rounded-lg border theme-border theme-secondary flex items-center justify-center ${isCompared ? 'accent-bg' : 'text-sub'}">⇄</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="event.stopPropagation(); toggleWishlist('${p.id}');" class="w-8 h-8 rounded-lg border theme-border theme-secondary flex items-center justify-center text-sm transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_0_12px_rgba(var(--accent-rgb),0.45)] ${isSaved ? 'accent-text accent-border' : 'text-sub'}">${isSaved ? "♥" : "♡"}</button>
+                <button type="button" onclick="event.stopPropagation(); toggleCompare('${p.id}');" class="w-8 h-8 rounded-lg border theme-border theme-secondary flex items-center justify-center text-sm transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_0_12px_rgba(var(--accent-rgb),0.45)] ${isCompared ? 'accent-bg' : 'text-sub'}">⇄</button>
               </div>
             </div>
             <div class="relative h-36 rounded-xl theme-secondary border theme-border p-3 mb-3 flex items-center justify-center overflow-hidden">
               <div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">${mediaPreview}</div>
               <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md border theme-border theme-surface font-mono text-[10px] font-semibold">★ ${p.rating}</div>
             </div>
-            <h3 class="font-display font-bold text-sm sm:text-base leading-snug mb-1 group-hover:accent-text line-clamp-2">${p.name}</h3>
+            <h3 class="font-display font-bold text-base sm:text-lg leading-snug mb-1 group-hover:accent-text line-clamp-2">${p.name}</h3>
           </div>
           <div class="pt-2.5 border-t theme-border space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -3578,29 +3965,413 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function buildCatalogFilterControlsHTML(isSidebar = false) {
+      const catMap = getCategoryMetaMap();
+      const allBrands = getAllBrands();
+      const maxCatalogPrice = Math.max(40000, ...catalogProducts.map(p => p.priceBDT || 0));
+      const sliderVal = Math.min(maxCatalogPrice, Math.max(1000, Number(filterMaxPrice) || maxCatalogPrice));
+      const pct = Math.max(0, Math.min(100, ((sliderVal - 1000) / Math.max(1, maxCatalogPrice - 1000)) * 100));
+      const wrapperCls = isSidebar
+        ? "p-4 dynamic-radius border theme-border theme-surface space-y-4 font-mono text-xs sticky top-28"
+        : "p-4 dynamic-radius border theme-border theme-surface mb-5 font-mono text-xs";
+      const fieldsCls = isSidebar
+        ? "space-y-4"
+        : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end";
+
+      return `
+        <div class="${wrapperCls}">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b theme-border ${isSidebar ? '' : 'mb-3'}">
+            <div class="flex items-center gap-2 font-bold uppercase accent-text">
+              <span>⊞</span>
+              <span>Filter Options</span>
+            </div>
+            <button type="button" onclick="resetSecondWindowFilters()" class="underline text-[11px] text-sub hover-accent-text">Reset</button>
+          </div>
+          <div class="${fieldsCls}">
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Category</label>
+              <select onchange="activeCategoryFilter=this.value; currentPage=1; applyLiveFilterUpdate();" class="w-full px-3 py-2 rounded-xl border theme-border theme-secondary text-main focus-accent">
+                <option value="all" ${activeCategoryFilter === "all" ? "selected" : ""}>All Categories</option>
+                ${Object.entries(catMap).map(([k, v]) => `<option value="${k}" ${activeCategoryFilter === k ? "selected" : ""}>${v.label}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Brand</label>
+              <select onchange="activeBrandFilter=this.value; currentPage=1; applyLiveFilterUpdate();" class="w-full px-3 py-2 rounded-xl border theme-border theme-secondary text-main focus-accent">
+                <option value="all" ${activeBrandFilter === "all" ? "selected" : ""}>All Brands</option>
+                ${allBrands.map(b => `<option value="${b}" ${activeBrandFilter === b ? "selected" : ""}>${b}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Stock Status</label>
+              <select onchange="filterStockStatus=this.value; currentPage=1; applyLiveFilterUpdate();" class="w-full px-3 py-2 rounded-xl border theme-border theme-secondary text-main focus-accent">
+                <option value="all" ${filterStockStatus === "all" ? "selected" : ""}>All Stock</option>
+                <option value="instock" ${filterStockStatus === "instock" ? "selected" : ""}>In Stock</option>
+                <option value="outofstock" ${filterStockStatus === "outofstock" ? "selected" : ""}>Out of Stock</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Sort By</label>
+              <select onchange="filterSort=this.value; currentPage=1; applyLiveFilterUpdate();" class="w-full px-3 py-2 rounded-xl border theme-border theme-secondary text-main focus-accent">
+                <option value="featured" ${filterSort === "featured" ? "selected" : ""}>Featured</option>
+                <option value="price-asc" ${filterSort === "price-asc" ? "selected" : ""}>Price: Low to High</option>
+                <option value="price-desc" ${filterSort === "price-desc" ? "selected" : ""}>Price: High to Low</option>
+                <option value="discount-desc" ${filterSort === "discount-desc" ? "selected" : ""}>Highest Discount</option>
+                <option value="rating-desc" ${filterSort === "rating-desc" ? "selected" : ""}>Top Rated</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[10px] uppercase mb-1.5">
+                <span class="text-muted-custom">Max Price</span>
+                <span class="price-slider-val-label accent-text font-bold">${formatPriceBDT(sliderVal)}</span>
+              </div>
+              <input type="range" min="1000" max="${maxCatalogPrice}" step="50" value="${sliderVal}"
+                style="background: linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--border-crisp) ${pct}%, var(--border-crisp) 100%);"
+                oninput="handleSmoothPriceSlider(this)"
+                class="w-full omega-price-slider" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2.5 ${isSidebar ? 'border-t theme-border' : 'mt-3 border-t theme-border'}">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" ${filterDiscountOnly ? "checked" : ""} onchange="filterDiscountOnly=this.checked; if(this.checked && filterMinDiscount<1) filterMinDiscount=1; currentPage=1; applyLiveFilterUpdate();" class="accent-orange-500 w-3.5 h-3.5" />
+              <span class="font-semibold text-main">Flash Sale / Discount Only</span>
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSmoothPriceSlider(el) {
+      const val = Number(el.value);
+      const min = Number(el.min) || 1000;
+      const max = Number(el.max) || 40000;
+      const pct = Math.max(0, Math.min(100, ((val - min) / Math.max(1, max - min)) * 100));
+      el.style.background = `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--border-crisp) ${pct}%, var(--border-crisp) 100%)`;
+      filterMaxPrice = val;
+      document.querySelectorAll(".price-slider-val-label").forEach(lbl => {
+        lbl.textContent = formatPriceBDT(val);
+      });
+      if (window._priceSliderRaf) cancelAnimationFrame(window._priceSliderRaf);
+      window._priceSliderRaf = requestAnimationFrame(() => {
+        applyLiveFilterUpdate();
+      });
+    }
+
+    function applyLiveFilterUpdate() {
+      const filtered = getFilteredProducts();
+      const swGrid = document.getElementById("secondWindowProductGrid");
+      const swCount = document.getElementById("secondWindowMatchCount");
+      if (swGrid) {
+        swGrid.innerHTML = filtered.map((p, i) => buildProductCardHTML(p, i, false)).join("") || `<div class="col-span-full text-center py-12 font-mono text-xs text-sub">No matching products found.</div>`;
+      }
+      if (swCount) {
+        swCount.textContent = `${filtered.length} products matched`;
+      }
+      if (!secondWindowState.active) {
+        renderProducts(false);
+      }
+    }
+
+    function resetSecondWindowFilters() {
+      activeCategoryFilter = "all";
+      activeBrandFilter = "all";
+      filterMaxPrice = 40000;
+      filterDiscountOnly = false;
+      filterMinDiscount = 0;
+      filterStockStatus = "all";
+      filterSort = "featured";
+      searchQuery = "";
+      currentPage = 1;
+      if (secondWindowState.active) renderSecondWindowView();
+      else {
+        renderHomePageOptionalFilters();
+        renderProducts(true);
+      }
+    }
+
     function renderSecondWindowView() {
       const win2 = document.getElementById("secondWindowCatalogView");
       const filtered = getFilteredProducts();
-      win2.innerHTML = `
-        <div class="p-4 sm:p-5 dynamic-radius border theme-border theme-surface mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <button onclick="goHome()" class="font-mono text-xs text-sub hover:accent-text underline mb-1">← Back to Home</button>
-            <h1 class="font-display font-bold text-2xl sm:text-3xl">${secondWindowState.title}</h1>
-            <div class="font-mono text-xs text-sub">${filtered.length} products matched</div>
-          </div>
-          <input type="text" value="${searchQuery}" oninput="searchQuery=this.value.toLowerCase(); renderSecondWindowView();" placeholder="Refine search..." class="px-4 py-2 rounded-full border-2 theme-border theme-secondary font-mono text-xs focus-accent" />
-        </div>
-        <div id="secondWindowProductGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      const loc = ownerConfig.filterLocation || "second_window";
+      const showFilters = loc !== "hidden";
+      const isSidebar = loc === "sidebar_2nd";
+
+      const gridHTML = `
+        <div id="secondWindowProductGrid" class="grid grid-cols-1 sm:grid-cols-2 ${isSidebar ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-4 sm:gap-5">
           ${filtered.map((p, i) => buildProductCardHTML(p, i, false)).join("") || `<div class="col-span-full text-center py-12 font-mono text-xs text-sub">No matching products found.</div>`}
         </div>
       `;
+
+      win2.innerHTML = `
+        <div class="p-4 sm:p-5 dynamic-radius border theme-border theme-surface mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-mono text-xs text-sub mb-1">${(secondWindowState.roadmap || [{ label: 'Home', action: 'home' }, { label: secondWindowState.title }]).map((item, idx, arr) => idx === arr.length - 1 ? `<span class="text-main font-semibold">${item.label}</span>` : item.action === 'home' ? `<button type="button" onclick="goHome()" class="hover:accent-text hover:underline transition-colors">${item.label}</button><span class="opacity-50">/</span>` : `<button type="button" onclick="openSecondWindowCatalog('${item.filterType || 'all'}', '${(item.filterValue || 'all').replace(/'/g, "\'")}', '${(item.label || '').replace(/'/g, "\'")}')" class="hover:accent-text hover:underline transition-colors">${item.label}</button><span class="opacity-50">/</span>`).join('')}</nav>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl">${secondWindowState.title}</h1>
+            <div id="secondWindowMatchCount" class="font-mono text-xs text-sub">${filtered.length} products matched</div>
+          </div>
+          <input type="text" value="${searchQuery}" oninput="searchQuery=this.value.toLowerCase(); applyLiveFilterUpdate();" placeholder="Refine search..." class="px-4 py-2 rounded-full border-2 theme-border theme-secondary font-mono text-xs focus-accent" />
+        </div>
+        ${showFilters && !isSidebar ? buildCatalogFilterControlsHTML(false) : ""}
+        ${showFilters && isSidebar ? `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <aside class="lg:col-span-3">${buildCatalogFilterControlsHTML(true)}</aside>
+            <div class="lg:col-span-9">${gridHTML}</div>
+          </div>
+        ` : gridHTML}
+      `;
+    }
+
+    function toggleProductPageDiscount() {
+      ownerConfig.showProductPageDiscount = !(ownerConfig.showProductPageDiscount !== false);
+      saveState();
+      syncOwnerInputs();
+      if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+        openProductDetailView(activeDetailProductId, false, true);
+      }
+      showToast(`Product page discount ${ownerConfig.showProductPageDiscount ? "ON" : "OFF"}`);
+    }
+
+    function toggleHomeProductStock() {
+      ownerConfig.showHomeProductStock = !(ownerConfig.showHomeProductStock !== false);
+      saveState();
+      syncOwnerInputs();
+      renderProducts(false);
+      if (secondWindowState.active) renderSecondWindowView();
+      showToast(`Home page in stock badge ${ownerConfig.showHomeProductStock ? "ON" : "OFF"}`);
+    }
+
+    function toggleProductBoxSeparation() {
+      ownerConfig.prodBoxSeparation = !(ownerConfig.prodBoxSeparation !== false);
+      saveState();
+      syncOwnerInputs();
+      const grid = document.querySelector(".omega-prod-detail-grid");
+      if (grid) {
+        grid.classList.toggle("no-separation", ownerConfig.prodBoxSeparation === false);
+      }
+      showToast(`Image & Details separation ${ownerConfig.prodBoxSeparation ? "ON" : "OFF"}`);
+    }
+
+    let _prodBoxSaveTimer = null;
+    function syncProductPageBoxSliders() {
+      const iw = ownerConfig.prodImgBoxWidth !== undefined ? ownerConfig.prodImgBoxWidth : 50;
+      const ih = ownerConfig.prodImgBoxHeight !== undefined ? ownerConfig.prodImgBoxHeight : 384;
+      const dw = ownerConfig.prodDetailsBoxWidth !== undefined ? ownerConfig.prodDetailsBoxWidth : 50;
+      const dh = ownerConfig.prodDetailsBoxHeight !== undefined ? ownerConfig.prodDetailsBoxHeight : 384;
+      const isz = ownerConfig.prodImgInnerSize !== undefined ? ownerConfig.prodImgInnerSize : 100;
+      const setVal = (id, val, lblId, text) => {
+        const s = document.getElementById(id);
+        const l = document.getElementById(lblId);
+        if (s) s.value = String(val);
+        if (l) l.textContent = text;
+      };
+      setVal("prodImgBoxWSlider", iw, "prodImgBoxWLabel", `${iw}%`);
+      setVal("prodImgBoxHSlider", ih, "prodImgBoxHLabel", `${ih}px`);
+      setVal("prodDetailsBoxWSlider", dw, "prodDetailsBoxWLabel", `${dw}%`);
+      setVal("prodDetailsBoxHSlider", dh, "prodDetailsBoxHLabel", `${dh}px`);
+      const bgp = ownerConfig.prodBoxGap !== undefined ? ownerConfig.prodBoxGap : 24;
+      setVal("prodImgInnerSizeSlider", isz, "prodImgInnerSizeLabel", `${isz}%`);
+      setVal("prodBoxGapSlider", bgp, "prodBoxGapLabel", `${bgp}px`);
+    }
+
+    function updateProductPageBoxSizes(type, val) {
+      const num = Number(val);
+      const r = document.documentElement;
+      if (type === "imgW") {
+        ownerConfig.prodImgBoxWidth = num;
+        r.style.setProperty("--prod-img-box-w", `${num}%`);
+        const l = document.getElementById("prodImgBoxWLabel");
+        if (l) l.textContent = `${num}%`;
+      } else if (type === "imgH") {
+        ownerConfig.prodImgBoxHeight = num;
+        r.style.setProperty("--prod-img-box-h", `${num}px`);
+        const l = document.getElementById("prodImgBoxHLabel");
+        if (l) l.textContent = `${num}px`;
+      } else if (type === "detW") {
+        ownerConfig.prodDetailsBoxWidth = num;
+        r.style.setProperty("--prod-details-box-w", `${num}%`);
+        const l = document.getElementById("prodDetailsBoxWLabel");
+        if (l) l.textContent = `${num}%`;
+      } else if (type === "detH") {
+        ownerConfig.prodDetailsBoxHeight = num;
+        r.style.setProperty("--prod-details-box-h", `${num}px`);
+        const l = document.getElementById("prodDetailsBoxHLabel");
+        if (l) l.textContent = `${num}px`;
+      } else if (type === "imgScale") {
+        ownerConfig.prodImgInnerSize = num;
+        r.style.setProperty("--prod-img-inner-scale", String(num / 100));
+        const l = document.getElementById("prodImgInnerSizeLabel");
+        if (l) l.textContent = `${num}%`;
+      } else if (type === "boxGap") {
+        ownerConfig.prodBoxGap = num;
+        r.style.setProperty("--prod-box-gap", `${num}px`);
+        const l = document.getElementById("prodBoxGapLabel");
+        if (l) l.textContent = `${num}px`;
+      }
+      clearTimeout(_prodBoxSaveTimer);
+      _prodBoxSaveTimer = setTimeout(() => saveState(), 150);
+    }
+
+    function resetProductPageBoxSizes() {
+      ownerConfig.prodImgBoxWidth = 50;
+      ownerConfig.prodImgBoxHeight = 384;
+      ownerConfig.prodDetailsBoxWidth = 50;
+      ownerConfig.prodDetailsBoxHeight = 384;
+      ownerConfig.prodImgInnerSize = 100;
+      ownerConfig.prodBoxGap = 24;
+      applyThemeVariables();
+      syncProductPageBoxSliders();
+      saveState();
+      showToast("Product page box sizes reset!");
+    }
+
+    function adjustDetailQty(delta) {
+      detailQty = Math.max(1, detailQty + delta);
+      const qtyEl = document.getElementById("detailQtyValue");
+      if (qtyEl) qtyEl.textContent = String(detailQty);
+    }
+
+    function selectDetailColor(idx) {
+      selectedDetailColorIdx = idx;
+      document.querySelectorAll(".detail-color-btn").forEach((btn, i) => {
+        btn.classList.toggle("accent-border", i === idx);
+        btn.classList.toggle("accent-soft-bg", i === idx);
+      });
+      const p = catalogProducts.find(x => x.id === activeDetailProductId);
+      if (p) {
+        const colors = p.colors || [];
+        const selectedColor = colors[idx];
+        const stageInner = document.querySelector("#detailMainStage .detail-inner-media");
+        if (stageInner) {
+          const vidSrc = (selectedColor && selectedColor.video) ? selectedColor.video.trim() : "";
+          const imgSrc = (selectedColor && selectedColor.image) ? selectedColor.image : (p.customImages?.[0] || "");
+          if (vidSrc) {
+            const ytEmbed = extractYouTubeEmbedUrl(vidSrc);
+            if (ytEmbed && (vidSrc.includes('youtube.com') || vidSrc.includes('youtu.be'))) {
+              stageInner.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full rounded-xl" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+            } else {
+              stageInner.innerHTML = `<video src="${vidSrc}" controls autoplay muted loop playsinline class="max-h-full max-w-full object-contain rounded-xl"></video>`;
+            }
+          } else {
+            stageInner.innerHTML = imgSrc
+              ? `<img src="${imgSrc}" alt="${(p.name || '').replace(/"/g, '&quot;')}" class="max-h-full max-w-full object-contain rounded-xl" />`
+              : getHardwareSVG(p.category, 0, selectedColor?.hex);
+          }
+        }
+      }
+    }
+
+    function selectDetailSwitch(idx) {
+      selectedDetailSwitchIdx = idx;
+      document.querySelectorAll(".detail-switch-btn").forEach((btn, i) => {
+        btn.classList.toggle("accent-border", i === idx);
+        btn.classList.toggle("accent-soft-bg", i === idx);
+      });
+    }
+
+    function copyProductShareLink(productId) {
+      const shareUrl = `${window.location.origin}${window.location.pathname}#/product/${encodeURIComponent(productId)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast("Product link copied!")).catch(() => showToast("Copy failed"));
+      } else {
+        const tmp = document.createElement("textarea");
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); showToast("Product link copied!"); } catch (e) {}
+        document.body.removeChild(tmp);
+      }
+    }
+
+    function switchDetailTab(tabKey) {
+      activeDetailTab = tabKey;
+      ["specs", "details", "qa", "reviews", "driver"].forEach(k => {
+        const panel = document.getElementById(`detailTabPanel-${k}`);
+        const btn = document.getElementById(`detailTabBtn-${k}`);
+        if (panel) panel.classList.toggle("hidden", k !== tabKey);
+        if (btn) {
+          btn.className = k === tabKey
+            ? "detail-tab-btn px-3.5 py-2 rounded-xl font-bold uppercase accent-bg"
+            : "detail-tab-btn px-3.5 py-2 rounded-xl border theme-border theme-secondary font-semibold uppercase text-sub hover-accent";
+        }
+      });
+    }
+
+    let activeDetailMediaIdx = 0;
+
+    function getProductGalleryItems(p) {
+      const items = [];
+      const seen = new Set();
+      const addItem = (type, src, label, hex) => {
+        const key = `${type}:${src || label}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        items.push({ type, src: src || "", label: label || "", hex: hex || "" });
+      };
+      if (Array.isArray(p.customImages)) {
+        p.customImages.forEach((img, i) => {
+          if (img && img.trim()) addItem("image", img.trim(), `Image ${i + 1}`, "");
+        });
+      }
+      if (Array.isArray(p.customVideos)) {
+        p.customVideos.forEach((vid, i) => {
+          if (vid && vid.trim()) addItem("video", vid.trim(), `Video ${i + 1}`, "");
+        });
+      }
+      if (Array.isArray(p.colors)) {
+        p.colors.forEach((c) => {
+          if (c.video && c.video.trim()) addItem("video", c.video.trim(), c.name || "Video", c.hex || "");
+          if (c.image && c.image.trim()) addItem("image", c.image.trim(), c.name || "Color", c.hex || "");
+        });
+      }
+      if (items.length === 0) {
+        const primaryHex = p.colors?.[selectedDetailColorIdx]?.hex || p.colors?.[0]?.hex || "";
+        addItem("svg", "0", "Front View", primaryHex);
+        addItem("svg", "1", "ISO-3D View", primaryHex);
+        addItem("svg", "2", "Detail View", primaryHex);
+      } else if (items.length === 1) {
+        const primaryHex = p.colors?.[selectedDetailColorIdx]?.hex || p.colors?.[0]?.hex || "";
+        addItem("svg", "1", "ISO-3D View", primaryHex);
+        addItem("svg", "2", "Detail View", primaryHex);
+      }
+      return items;
+    }
+
+    function renderDetailMainMedia(idx) {
+      const p = catalogProducts.find(x => x.id === activeDetailProductId);
+      if (!p) return;
+      const items = getProductGalleryItems(p);
+      if (!items.length) return;
+      activeDetailMediaIdx = ((idx % items.length) + items.length) % items.length;
+      const item = items[activeDetailMediaIdx];
+      const stageInner = document.querySelector("#detailMainStage .detail-inner-media");
+      if (stageInner) {
+        if (item.type === "video") {
+          const ytEmbed = extractYouTubeEmbedUrl(item.src);
+          if (ytEmbed && (item.src.includes("youtube.com") || item.src.includes("youtu.be"))) {
+            stageInner.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full rounded-xl" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+          } else {
+            stageInner.innerHTML = `<video src="${item.src}" controls autoplay muted loop playsinline class="max-h-full max-w-full object-contain rounded-xl"></video>`;
+          }
+        } else if (item.type === "image") {
+          stageInner.innerHTML = `<img src="${item.src}" alt="${(p.name || "").replace(/"/g, "&quot;")}" class="max-h-full max-w-full object-contain rounded-xl" />`;
+        } else {
+          stageInner.innerHTML = getHardwareSVG(p.category, Number(item.src) || 0, item.hex || p.colors?.[selectedDetailColorIdx]?.hex);
+        }
+      }
+      document.querySelectorAll("#detailMainStage .detail-thumb-item").forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === activeDetailMediaIdx);
+      });
+    }
+
+    function stepDetailGallery(delta) {
+      renderDetailMainMedia(activeDetailMediaIdx + delta);
     }
 
     function openProductDetailView(productId, pushHistory = true, skipPush = false) {
       const p = catalogProducts.find(x => x.id === productId);
       if (!p) return;
       hideSearchPopupWindow();
-      activeDetailProductId = productId; detailQty = 1; selectedDetailColorIdx = 0; activeDetailTab = "specs";
+      activeDetailProductId = productId; detailQty = 1; selectedDetailColorIdx = 0; selectedDetailSwitchIdx = 0; activeDetailTab = "specs";
       if (!productFootsteps.includes(productId)) productFootsteps.unshift(productId);
       if (pushHistory && !skipPush) pushNavigationHistory(`#/product/${encodeURIComponent(p.id)}`, { view: "product", productId: p.id });
       document.getElementById("storefrontMainView").classList.add("hidden");
@@ -3610,45 +4381,252 @@
       const stockState = getProductStockState(p);
       const purchasable = stockState !== "outofstock";
       const colors = p.colors || [];
+      const showDiscount = ownerConfig.showProductPageDiscount !== false && (p.discountPercent || 0) > 0;
+      const isSaved = wishlist.includes(p.id);
+      const isCompared = compareList.includes(p.id);
+      const stockBadgeHTML = stockState === "instock"
+        ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 font-mono text-[11px] font-bold text-emerald-500"><span class="instock-blink-dot"></span><span>IN STOCK</span></div>`
+        : stockState === "outofstock"
+        ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-red-500/40 bg-red-500/10 font-mono text-[11px] font-bold text-red-500"><span>● OUT OF STOCK</span></div>`
+        : stockState === "custom"
+        ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border accent-border accent-soft-bg font-mono text-[11px] font-bold accent-text"><span>● ${(p.customStockText || "CUSTOM").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span></div>`
+        : "";
+      const shareUrl = encodeURIComponent(`${window.location.origin}${window.location.pathname}#/product/${encodeURIComponent(p.id)}`);
+      const shareText = encodeURIComponent(p.name);
+      const tabsCfg = ensureProductTabsConfig(p);
+      const visibleTabKeys = ["specs", "details", "qa", "reviews", "driver"].filter(k => tabsCfg[k] && tabsCfg[k].enabled !== false);
+      const firstEnabledTab = visibleTabKeys[0] || "";
+      activeDetailTab = firstEnabledTab;
+
       detailEl.innerHTML = `
-        <button onclick="goHome()" class="mb-4 px-4 py-2 rounded-xl border theme-border theme-surface font-mono text-xs hover-accent">← Back to Storefront</button>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 dynamic-radius border theme-border theme-surface p-5 sm:p-7">
-          <div class="lg:col-span-6 space-y-3">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-mono text-xs text-sub">
+            <button type="button" onclick="goHome()" class="hover:accent-text hover:underline transition-colors">Home</button>
+            <span class="opacity-50">/</span>
+            <button type="button" onclick="openSecondWindowCatalog('category', '${p.category}', '${((getCategoryMetaMap()[p.category]?.short || getCategoryMetaMap()[p.category]?.label || p.category) + '').replace(/'/g, "\'")}', [{ label: 'Home', action: 'home' }, { label: '${((getCategoryMetaMap()[p.category]?.short || getCategoryMetaMap()[p.category]?.label || p.category) + '').replace(/'/g, "\'")}', filterType: 'category', filterValue: '${p.category}' }])" class="hover:accent-text hover:underline transition-colors">${getCategoryMetaMap()[p.category]?.short || getCategoryMetaMap()[p.category]?.label || p.category}</button>
+            <span class="opacity-50">/</span>
+            <button type="button" onclick="openSecondWindowCatalog('brand', '${(p.brand + '').replace(/'/g, "\'")}', '${(p.brand + '').replace(/'/g, "\'")}', [{ label: 'Home', action: 'home' }, { label: '${((getCategoryMetaMap()[p.category]?.short || getCategoryMetaMap()[p.category]?.label || p.category) + '').replace(/'/g, "\'")}', filterType: 'category', filterValue: '${p.category}' }, { label: '${(p.brand + '').replace(/'/g, "\'")}', filterType: 'brand', filterValue: '${(p.brand + '').replace(/'/g, "\'")}' }])" class="hover:accent-text hover:underline transition-colors">${p.brand}</button>
+            <span class="opacity-50">/</span>
+            <span class="text-main font-semibold">${p.name}</span>
+          </nav>
+          ${isOwnerUnlocked ? `<button type="button" onclick="openProductColorImagesEditorModal('${p.id}')" class="px-4 py-2 rounded-lg accent-soft-bg accent-text font-mono text-xs font-bold uppercase shadow-md hover:opacity-90 shrink-0">✎ Edit Product</button>` : ""}
+        </div>
+        <div class="omega-prod-detail-grid ${ownerConfig.prodBoxSeparation === false ? 'no-separation' : ''} dynamic-radius border theme-border theme-surface p-5 sm:p-7">
+          <div class="omega-prod-img-col space-y-3">
             <div id="detailMainStage" class="h-72 sm:h-96 rounded-2xl theme-secondary border theme-border p-6 flex items-center justify-center">
-              ${p.customImages?.[0] ? `<img src="${p.customImages[0]}" class="max-h-full max-w-full object-contain rounded-xl" />` : getHardwareSVG(p.category, 0, colors[0]?.hex)}
+              ${(() => {
+                const gItems = getProductGalleryItems(p);
+                activeDetailMediaIdx = 0;
+                const first = gItems[0];
+                const mainMedia = (() => {
+                  const selCol = colors[selectedDetailColorIdx];
+                  const firstImg = (p.customImages && p.customImages.find(u => u && u.trim())) || (selCol && selCol.image && selCol.image.trim()) || "";
+                  if (firstImg) {
+                    return `<img src="${firstImg}" class="max-h-full max-w-full object-contain rounded-xl" />`;
+                  }
+                  if (first && first.type === "image" && first.src) {
+                    return `<img src="${first.src}" class="max-h-full max-w-full object-contain rounded-xl" />`;
+                  }
+                  const vidSrc = (selCol && selCol.video) ? selCol.video.trim() : "";
+                  if (vidSrc) {
+                    const ytEmbed = extractYouTubeEmbedUrl(vidSrc);
+                    if (ytEmbed && (vidSrc.includes('youtube.com') || vidSrc.includes('youtu.be'))) {
+                      return `<iframe src="${ytEmbed}" class="w-full h-full rounded-xl" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+                    }
+                    return `<video src="${vidSrc}" controls autoplay muted loop playsinline class="max-h-full max-w-full object-contain rounded-xl"></video>`;
+                  }
+                  return getHardwareSVG(p.category, 0, selCol?.hex || colors[0]?.hex);
+                })();
+                const arrowsHtml = gItems.length > 1
+                  ? `<button type="button" onclick="event.stopPropagation(); stepDetailGallery(-1);" aria-label="Previous image" class="detail-nav-arrow left-3">‹</button>
+                     <button type="button" onclick="event.stopPropagation(); stepDetailGallery(1);" aria-label="Next image" class="detail-nav-arrow right-3">›</button>`
+                  : "";
+                const thumbsHtml = gItems.length > 1
+                  ? `<div class="detail-thumbs-strip">${gItems.map((it, i) => `
+                      <button type="button" onclick="event.stopPropagation(); renderDetailMainMedia(${i});" title="${(it.label || "").replace(/"/g, "&quot;")}" class="detail-thumb-item ${i === 0 ? "is-active" : ""}">
+                        ${it.type === "image"
+                          ? `<img src="${it.src}" alt="" class="w-full h-full object-cover" />`
+                          : it.type === "video"
+                            ? `<span class="text-xs text-white font-bold">▶</span>`
+                            : `<div class="w-full h-full flex items-center justify-center scale-75">${getHardwareSVG(p.category, Number(it.src) || 0, it.hex || colors[0]?.hex)}</div>`}
+                      </button>`).join("")}</div>`
+                  : "";
+                return `<div class="detail-inner-media" onclick="openImageFullView()" title="Click to view full size">${mainMedia}</div>${arrowsHtml}${thumbsHtml}`;
+              })()}
             </div>
-            ${p.youtubeUrl ? `<div class="rounded-2xl overflow-hidden border theme-border aspect-video"><iframe src="${extractYouTubeEmbedUrl(p.youtubeUrl)}" class="w-full h-full" allowfullscreen></iframe></div>` : ""}
+            ${p.youtubeUrl ? `<div class="rounded-2xl overflow-hidden border theme-border aspect-video"><iframe src="${extractYouTubeEmbedUrl(p.youtubeUrl)}" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ""}
           </div>
-          <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+          <div class="omega-prod-details-col flex flex-col justify-between relative">
+            
             <div class="space-y-3">
-              <div class="flex items-center gap-2 font-mono text-xs"><span class="px-2.5 py-1 rounded-md accent-soft-bg accent-text font-bold uppercase">${p.brand}</span><span class="text-muted-custom">${p.code}</span></div>
+              <!-- 1. Top Row: Brand/Code left, In Stock right -->
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md accent-soft-bg accent-text font-bold uppercase">${p.brand}</span>
+                  <span class="text-muted-custom">${p.code}</span>
+                </div>
+                ${stockBadgeHTML}
+              </div>
+
+              <!-- 2. Product Name -->
               <h1 class="font-display font-bold text-2xl sm:text-4xl">${p.name}</h1>
-              <div class="font-mono text-2xl font-bold accent-text">${formatPriceBDT(p.priceBDT)} ${p.discountPercent > 0 ? `<span class="text-sm text-muted-custom line-through ml-2">${formatPriceBDT(p.originalPriceBDT)}</span>` : ""}</div>
+
+              <!-- 3. Product Short Info -->
               <p class="text-sub text-sm leading-relaxed">${p.description}</p>
-              <div class="pt-2">
-                <div class="font-mono text-[11px] uppercase text-muted-custom mb-2">Color Variants</div>
+
+            </div>
+
+            <!-- Color, Switch, Price & Action Buttons locked together at bottom (no gap above Buy Now) -->
+            <div class="mt-auto">
+            <div class="space-y-3 pt-3 pb-3">
+              <!-- 4. Color Variants -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="font-mono text-[11px] uppercase text-muted-custom">Color Variants</div>
+                </div>
                 <div class="flex flex-wrap gap-2">
-                  ${colors.map((c, i) => `<button type="button" onclick="selectedDetailColorIdx=${i};" class="px-3 py-1.5 rounded-xl border theme-border theme-secondary font-mono text-xs flex items-center gap-2 hover-accent"><span class="w-3.5 h-3.5 rounded-full border border-black/30" style="background:${c.hex}"></span>${c.name}</button>`).join("")}
+                  ${colors.map((c, i) => `<button type="button" onclick="selectDetailColor(${i});" class="detail-color-btn ${i === selectedDetailColorIdx ? 'accent-border accent-soft-bg' : ''} px-3 py-1.5 rounded-xl border theme-border theme-secondary font-mono text-xs flex items-center gap-2 hover-accent"><span class="w-3.5 h-3.5 rounded-full border border-black/30" style="background:${c.hex}"></span>${c.name}</button>`).join("")}
+                </div>
+              </div>
+
+              <!-- 4b. Switch Variants -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="font-mono text-[11px] uppercase text-muted-custom">Select Switch</div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${(Array.isArray(p.switches) && p.switches.length ? p.switches : ["Linear (Red)", "Tactile (Brown)", "Clicky (Blue)"]).map((sw, i) => `<button type="button" onclick="selectDetailSwitch(${i});" class="detail-switch-btn ${i === selectedDetailSwitchIdx ? 'accent-border accent-soft-bg' : ''} px-3 py-1.5 rounded-xl border theme-border theme-secondary font-mono text-xs flex items-center gap-2 hover-accent">${sw}</button>`).join("")}
+                </div>
+              </div>
+
+              <!-- 5. Price + Discount (toggleable in Studio) + Qty (- / +) on far right -->
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <div class="font-mono text-2xl font-bold accent-text">${formatPriceBDT(p.priceBDT)}</div>
+                  ${showDiscount ? `
+                    <span class="px-2.5 py-1 rounded-md accent-bg font-mono text-xs font-bold">-${p.discountPercent}% OFF</span>
+                    <span class="font-mono text-sm text-muted-custom line-through">${formatPriceBDT(p.originalPriceBDT)}</span>
+                  ` : ""}
+                </div>
+                <div class="inline-flex items-center rounded-xl border theme-border theme-secondary overflow-hidden font-mono text-sm">
+                  <button type="button" onclick="adjustDetailQty(-1)" class="w-9 h-9 flex items-center justify-center font-bold hover:accent-bg hover:text-white transition-colors">-</button>
+                  <span id="detailQtyValue" class="w-10 text-center font-bold text-main">1</span>
+                  <button type="button" onclick="adjustDetailQty(1)" class="w-9 h-9 flex items-center justify-center font-bold hover:accent-bg hover:text-white transition-colors">+</button>
                 </div>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 font-mono text-xs pt-4 border-t theme-border">
-              <button ${!purchasable ? "disabled" : ""} onclick="addToCart('${p.id}', 1, selectedDetailColorIdx)" class="py-3.5 rounded-xl accent-bg font-bold uppercase disabled:opacity-40">+ Add to Crate</button>
-              <button ${!purchasable ? "disabled" : ""} onclick="buyNowProduct('${p.id}', 1, selectedDetailColorIdx)" class="py-3.5 rounded-xl border-2 buy-now-blink font-bold uppercase disabled:opacity-40">⚡ Buy Now</button>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3 pt-3 border-t theme-border font-mono text-xs">
+              <!-- 6. Add to Cart | Buy Now -->
+              <div class="grid grid-cols-2 gap-3">
+                <button ${!purchasable ? "disabled" : ""} onclick="addToCart('${p.id}', detailQty, selectedDetailColorIdx)" class="py-3.5 rounded-xl accent-bg font-bold uppercase disabled:opacity-40">+ Add to Cart</button>
+                <button ${!purchasable ? "disabled" : ""} onclick="buyNowProduct('${p.id}', detailQty, selectedDetailColorIdx)" class="py-3.5 rounded-xl border-2 buy-now-blink font-bold uppercase disabled:opacity-40">⚡ Buy Now</button>
+              </div>
+
+              <!-- 7. Add Wishlist | Compare -->
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="toggleWishlist('${p.id}'); openProductDetailView('${p.id}', false, true);" class="py-2.5 rounded-xl border ${isSaved ? 'accent-border accent-soft-bg accent-text' : 'theme-border theme-secondary text-main'} font-bold uppercase hover-accent flex items-center justify-center gap-1.5">
+                  <span>${isSaved ? '♥' : '♡'}</span><span>${isSaved ? 'Wishlisted' : 'Add Wishlist'}</span>
+                </button>
+                <button type="button" onclick="toggleCompare('${p.id}'); openProductDetailView('${p.id}', false, true);" class="py-2.5 rounded-xl border ${isCompared ? 'accent-border accent-bg text-white' : 'theme-border theme-secondary text-main'} font-bold uppercase hover-accent flex items-center justify-center gap-1.5">
+                  <span>⇄</span><span>${isCompared ? 'Compared' : 'Compare'}</span>
+                </button>
+              </div>
+
+              <!-- 8. Share Product (Label left, Icon-only buttons right) -->
+              <div class="pt-3 border-t theme-border flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase text-sub tracking-wider">
+                  <svg class="w-4 h-4 accent-text blink-share-icon" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span>Share Product</span>
+                </span>
+                <div class="flex items-center gap-2">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener noreferrer" title="Share on Facebook" aria-label="Facebook"
+                    class="blink-social-btn w-9 h-9 rounded-xl border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center transition-transform hover:scale-110">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  </a>
+                  <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Share on Instagram" aria-label="Instagram"
+                    class="blink-social-btn w-9 h-9 rounded-xl transition-transform hover:scale-110 border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </a>
+                  <a href="https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}" target="_blank" rel="noopener noreferrer" title="Share on X" aria-label="X"
+                    class="blink-social-btn w-9 h-9 rounded-xl transition-transform hover:scale-110 border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                  <a href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="WhatsApp"
+                    class="blink-social-btn w-9 h-9 rounded-xl transition-transform hover:scale-110 border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  </a>
+                  <button type="button" onclick="copyProductShareLink('${p.id}')" title="Copy Product Link" aria-label="Copy Link"
+                    class="blink-social-btn w-9 h-9 rounded-xl transition-transform hover:scale-110 border theme-border theme-secondary hover-accent hover-accent-text flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
             </div>
           </div>
         </div>
-        <div class="mt-6 dynamic-radius border theme-border theme-surface p-5">
-          <h3 class="font-display font-bold text-lg mb-3">Specifications</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
-            ${(p.specs || []).map(s => `<div class="p-3 rounded-xl border theme-border theme-secondary flex justify-between"><span class="text-muted-custom">${s.key}</span><span class="font-bold text-main">${s.val}</span></div>`).join("")}
+        <div id="detailTabsContainer" class="mt-6 dynamic-radius border theme-border theme-surface p-5 ${visibleTabKeys.length ? '' : 'hidden'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b theme-border font-mono text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              ${tabsCfg.specs.enabled ? `<button type="button" onclick="switchDetailTab('specs')" id="detailTabBtn-specs" class="detail-tab-btn px-3.5 py-2 rounded-xl ${firstEnabledTab === 'specs' ? 'font-bold uppercase accent-bg' : 'border theme-border theme-secondary font-semibold uppercase text-sub hover-accent'}">${tabsCfg.specs.label || 'Specifications'}</button>` : ''}
+              ${tabsCfg.details.enabled ? `<button type="button" onclick="switchDetailTab('details')" id="detailTabBtn-details" class="detail-tab-btn px-3.5 py-2 rounded-xl ${firstEnabledTab === 'details' ? 'font-bold uppercase accent-bg' : 'border theme-border theme-secondary font-semibold uppercase text-sub hover-accent'}">${tabsCfg.details.label || 'Details'}</button>` : ''}
+              ${tabsCfg.qa.enabled ? `<button type="button" onclick="switchDetailTab('qa')" id="detailTabBtn-qa" class="detail-tab-btn px-3.5 py-2 rounded-xl ${firstEnabledTab === 'qa' ? 'font-bold uppercase accent-bg' : 'border theme-border theme-secondary font-semibold uppercase text-sub hover-accent'}">${tabsCfg.qa.label || 'Q&A'} (${(p.qa || []).length})</button>` : ''}
+              ${tabsCfg.reviews.enabled ? `<button type="button" onclick="switchDetailTab('reviews')" id="detailTabBtn-reviews" class="detail-tab-btn px-3.5 py-2 rounded-xl ${firstEnabledTab === 'reviews' ? 'font-bold uppercase accent-bg' : 'border theme-border theme-secondary font-semibold uppercase text-sub hover-accent'}">${tabsCfg.reviews.label || 'Reviews'} (${(p.reviews || []).length})</button>` : ''}
+              ${tabsCfg.driver.enabled ? `<button type="button" onclick="switchDetailTab('driver')" id="detailTabBtn-driver" class="detail-tab-btn px-3.5 py-2 rounded-xl ${firstEnabledTab === 'driver' ? 'font-bold uppercase accent-bg' : 'border theme-border theme-secondary font-semibold uppercase text-sub hover-accent'}">${tabsCfg.driver.label || 'Drivers & Software'}</button>` : ''}
+            </div>
+            ${isOwnerUnlocked ? `<button type="button" onclick="openOwnerStudio(); switchOwnerTab('products'); editOwnerProduct('${p.id}');" class="px-2.5 py-1.5 rounded-lg accent-soft-bg accent-text font-bold text-[10px] uppercase hover:opacity-90">✎ Edit Tabs</button>` : ''}
+          </div>
+          <div id="detailTabPanel-specs" class="detail-tab-panel ${firstEnabledTab === 'specs' ? '' : 'hidden'}">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
+              ${(p.specs || []).map(s => `<div class="p-3 rounded-xl border theme-border theme-secondary flex justify-between"><span class="text-muted-custom">${s.key}</span><span class="font-bold text-main">${s.val}</span></div>`).join("")}
+            </div>
+          </div>
+          <div id="detailTabPanel-details" class="detail-tab-panel ${firstEnabledTab === 'details' ? '' : 'hidden'} font-mono text-xs text-sub leading-relaxed whitespace-pre-line">
+            ${p.detailsText || p.description || "No additional details available."}
+          </div>
+          <div id="detailTabPanel-qa" class="detail-tab-panel ${firstEnabledTab === 'qa' ? '' : 'hidden'} space-y-3 font-mono text-xs">
+            ${(p.qa || []).length
+              ? (p.qa || []).map(item => `<div class="p-3.5 rounded-xl border theme-border theme-secondary space-y-1.5"><div class="font-bold text-main">Q: ${item.q}</div><div class="text-sub">A: ${item.a}</div>${item.date ? `<div class="text-[10px] text-muted-custom">${item.date}</div>` : ""}</div>`).join("")
+              : `<div class="text-sub py-4">No questions asked yet.</div>`}
+          </div>
+          <div id="detailTabPanel-reviews" class="detail-tab-panel ${firstEnabledTab === 'reviews' ? '' : 'hidden'} space-y-3 font-mono text-xs">
+            ${(p.reviews || []).length
+              ? (p.reviews || []).map(r => `<div class="p-3.5 rounded-xl border theme-border theme-secondary space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="font-bold text-main">${r.user}</span><span class="accent-text font-bold">${"★".repeat(r.rating || 5)}</span></div><div class="text-sub">${r.comment}</div>${r.date ? `<div class="text-[10px] text-muted-custom">${r.date}</div>` : ""}</div>`).join("")
+              : `<div class="text-sub py-4">No reviews yet.</div>`}
+          </div>
+          <div id="detailTabPanel-driver" class="detail-tab-panel ${firstEnabledTab === 'driver' ? '' : 'hidden'} font-mono text-xs">
+            ${p.driver
+              ? `<div class="p-4 rounded-xl border theme-border theme-secondary flex flex-wrap items-center justify-between gap-3"><div class="space-y-1"><div class="font-bold text-main text-sm">${p.driver.title || "Driver & Software"}</div><div class="text-sub">Version: ${p.driver.version || "v1.0"} • ${p.driver.os || "Windows / macOS"} • ${p.driver.size || "—"}</div>${p.driver.notes ? `<div class="text-[10px] text-muted-custom">${p.driver.notes}</div>` : ""}</div><button type="button" onclick="showToast('Download started: ${(p.driver.title || 'Driver').replace(/'/g, "\'")}')" class="px-4 py-2.5 rounded-xl accent-bg font-bold uppercase text-xs hover:opacity-95">⬇ Download</button></div>`
+              : `<div class="text-sub py-4">No drivers or software available for this product.</div>`}
           </div>
         </div>
+        ${ownerConfig.relatedProductsEnabled !== false ? (() => {
+          const relCount = Number(ownerConfig.relatedProductsCount) || 4;
+          const relTitle = ownerConfig.relatedProductsTitle || "Related Hardware & Gear";
+          const sameCat = catalogProducts.filter(x => x.id !== p.id && x.category === p.category);
+          const sameBrand = catalogProducts.filter(x => x.id !== p.id && x.category !== p.category && x.brand === p.brand);
+          const others = catalogProducts.filter(x => x.id !== p.id && x.category !== p.category && x.brand !== p.brand);
+          const relatedList = [...sameCat, ...sameBrand, ...others].slice(0, relCount);
+          if (!relatedList.length) return "";
+          return `
+            <div id="relatedProductsSection" class="mt-8">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-main">${relTitle}</h2>
+                <button type="button" onclick="openSecondWindowCatalog('category', '${p.category}', 'Related Hardware')" class="font-mono text-xs accent-text hover:underline font-bold">View All →</button>
+              </div>
+              <div id="relatedProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                ${relatedList.map((rp, i) => buildProductCardHTML(rp, i, false)).join("")}
+              </div>
+            </div>
+          `;
+        })() : ""}
       `;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goHome(skipPush = false) {
+        function goHome(skipPush = false) {
       activeTopTabId = null;
       activeHotCircleIdx = null;
       activeCategoryFilter = "all";
@@ -3827,15 +4805,24 @@
         closeOwnerPinModal(); openOwnerStudio();
       } else document.getElementById("pinErrorMsg").classList.remove("hidden");
     }
-    function lockOwnerMode() { isOwnerUnlocked = false; sessionStorage.removeItem("omega_v6_owner"); isIconBoxManageMode = false; closeOwnerStudio(); applyOwnerInlineButtonsVisibility(); renderHeader(); renderCatalogCategoryTabs(); renderHeroSlantedSlices(); showToast("Owner Studio locked"); }
+    function lockOwnerMode() { isOwnerUnlocked = false; sessionStorage.removeItem("omega_v6_owner"); isIconBoxManageMode = false; closeOwnerStudio(); applyOwnerInlineButtonsVisibility(); renderHeader(); renderCatalogCategoryTabs(); renderHeroSlantedSlices(); if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) { openProductDetailView(activeDetailProductId, false, true); } showToast("Owner Studio locked"); }
     function applyOwnerInlineButtonsVisibility() { document.querySelectorAll(".owner-inline-btn").forEach(el => el.classList.toggle("hidden", !isOwnerUnlocked)); }
     function openOwnerStudio() {
       if (!isOwnerUnlocked) { openOwnerPinModal(); return; }
       applyOwnerInlineButtonsVisibility(); syncOwnerInputs(); renderHeader(); renderCatalogCategoryTabs(); renderHeroSlantedSlices();
       document.getElementById("ownerOverlay").classList.remove("hidden");
       document.getElementById("ownerStudioDrawer").classList.remove("-translate-x-full");
+      if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+        openProductDetailView(activeDetailProductId, false, true);
+      }
     }
-    function closeOwnerStudio() { document.getElementById("ownerOverlay").classList.add("hidden"); document.getElementById("ownerStudioDrawer").classList.add("-translate-x-full"); }
+    function closeOwnerStudio() {
+      document.getElementById("ownerOverlay").classList.add("hidden");
+      document.getElementById("ownerStudioDrawer").classList.add("-translate-x-full");
+      if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+        openProductDetailView(activeDetailProductId, false, true);
+      }
+    }
     function switchOwnerTab(tab) {
       ["themes", "header", "slices", "brands", "products", "contact"].forEach(t => {
         document.getElementById(`ownerPanel-${t}`)?.classList.toggle("hidden", t !== tab);
@@ -3873,7 +4860,28 @@
       setBtnState("toggleFilterWindowBtn", ownerConfig.filterWindowBtnVisible !== false);
       setBtnState("toggleCatalogBoxBtn", ownerConfig.catalogBoxVisible !== false);
       setBtnState("toggleHotSellCirclesBtn", ownerConfig.hotSellCirclesVisible !== false);
+      setBtnState("toggleProductPageDiscountBtn", ownerConfig.showProductPageDiscount !== false);
+      setBtnState("toggleHomeProductStockBtn", ownerConfig.showHomeProductStock !== false);
+      setBtnState("toggleProdBoxSeparationBtn", ownerConfig.prodBoxSeparation !== false);
+      syncProductPageBoxSliders();
       setBtnState("relatedProductsToggleBtn", ownerConfig.relatedProductsEnabled !== false);
+      const relTitleInp = document.getElementById("ownerRelatedProductsTitle");
+      const relCountSel = document.getElementById("ownerRelatedProductsCount");
+      if (relTitleInp) relTitleInp.value = ownerConfig.relatedProductsTitle || "Related Hardware & Gear";
+      if (relCountSel) relCountSel.value = String(ownerConfig.relatedProductsCount || 4);
+      const curSearchPos = ownerConfig.searchPosition || "header1";
+      ["header1", "header2", "catalog"].forEach(k => {
+        const b = document.getElementById(`searchPosBtn-${k}`);
+        if (b) b.className = k === curSearchPos
+          ? "py-2 px-2 rounded-lg font-bold accent-bg"
+          : "py-2 px-2 rounded-lg border theme-border theme-surface font-semibold";
+      });
+      const sgSel = document.getElementById("searchGlowStyleSelect");
+      if (sgSel) sgSel.value = ownerConfig.searchGlowStyle || "smooth-breath";
+      const swSlider = document.getElementById("searchWidthSlider");
+      const swLbl = document.getElementById("searchWidthValLabel");
+      if (swSlider) swSlider.value = String(ownerConfig.searchWidth || 265);
+      if (swLbl) swLbl.textContent = `${ownerConfig.searchWidth || 265}px`;
 
       const perPage = getHomeProductsPerPage();
       const perPageSel = document.getElementById("ownerHomeProductsCountSelect");
@@ -3935,6 +4943,11 @@
       ["left", "center", "right"].forEach(a => {
         const b = document.getElementById(`tabAlignBtn-${a}`);
         if (b) b.className = curTabAlign === a ? "py-2 px-2 rounded-lg font-bold accent-bg" : "py-2 px-2 rounded-lg border theme-border theme-surface font-semibold";
+      });
+      const curFilterLoc = ownerConfig.filterLocation || "second_window";
+      ["second_window", "sidebar_2nd", "both", "hidden"].forEach(k => {
+        const b = document.getElementById(`filterLocBtn-${k}`);
+        if (b) b.className = k === curFilterLoc ? "py-2 px-2 rounded-lg font-bold accent-bg" : "py-2 px-2 rounded-lg border theme-border theme-surface font-semibold";
       });
       renderOwnerCategoriesTags(); renderOwnerTopTabsEditor(); populateOwnerProductSelects(); renderOwnerProductList();
     }
@@ -4072,10 +5085,35 @@
     }
     function toggleSearchGlowOption() { ownerConfig.searchGlowEnabled = !(ownerConfig.searchGlowEnabled !== false); saveState(); renderHeader(); syncOwnerInputs(); }
     function toggleSearchPopupOption() { ownerConfig.searchPopupEnabled = !(ownerConfig.searchPopupEnabled !== false); saveState(); syncOwnerInputs(); }
-    function setSearchBarPosition(pos) { ownerConfig.searchPosition = pos; saveState(); renderHeader(); }
+    function setSearchBarPosition(pos) {
+      ownerConfig.searchPosition = pos;
+      saveState();
+      renderHeader();
+      ["header1", "header2", "catalog"].forEach(k => {
+        const b = document.getElementById(`searchPosBtn-${k}`);
+        if (b) b.className = k === pos
+          ? "py-2 px-2 rounded-lg font-bold accent-bg"
+          : "py-2 px-2 rounded-lg border theme-border theme-surface font-semibold";
+      });
+    }
     function updateSearchBarWidth(v) { ownerConfig.searchWidth = Number(v); document.getElementById("searchWidthValLabel").textContent = `${v}px`; applyThemeVariables(); saveState(); }
-    function setFilterLocation(loc) { ownerConfig.filterLocation = loc; saveState(); renderHomePageOptionalFilters(); }
-    function renderHomePageOptionalFilters() { const slot = document.getElementById("homePageOptionalFilterSlot"); if (!slot) return; slot.classList.toggle("hidden", ownerConfig.filterLocation !== "both"); }
+    function setFilterLocation(loc) {
+      ownerConfig.filterLocation = loc;
+      saveState();
+      renderHomePageOptionalFilters();
+      if (secondWindowState.active) renderSecondWindowView();
+      ["second_window", "sidebar_2nd", "both", "hidden"].forEach(k => {
+        const b = document.getElementById(`filterLocBtn-${k}`);
+        if (b) b.className = k === loc ? "py-2 px-2 rounded-lg font-bold accent-bg" : "py-2 px-2 rounded-lg border theme-border theme-surface font-semibold";
+      });
+    }
+    function renderHomePageOptionalFilters() {
+      const slot = document.getElementById("homePageOptionalFilterSlot");
+      if (!slot) return;
+      const show = ownerConfig.filterLocation === "both";
+      slot.classList.toggle("hidden", !show);
+      if (show) slot.innerHTML = buildCatalogFilterControlsHTML(false);
+    }
     function updateBrandIdentity() { ownerConfig.brandTitle = document.getElementById("ownerBrandInput").value || "OMEGA"; ownerConfig.brandTagline = document.getElementById("ownerTaglineInput").value || ""; saveState(); renderHeader(); applyFooterContent(); }
     function toggleCommunityText() { ownerConfig.communityTextEnabled = !ownerConfig.communityTextEnabled; saveState(); renderHeader(); syncOwnerInputs(); }
     function updateCommunityText(v) { ownerConfig.communityText = v; saveState(); renderHeader(); }
@@ -4305,55 +5343,173 @@
       saveState(); renderCatalogCategoryTabs(); renderOwnerCategoriesTags(); populateOwnerProductSelects();
       showToast("Floating icon box removed!");
     }
-    function toggleRelatedProductsSection() { ownerConfig.relatedProductsEnabled = !(ownerConfig.relatedProductsEnabled !== false); saveState(); syncOwnerInputs(); }
-    function updateRelatedProductsSettings() { ownerConfig.relatedProductsTitle = document.getElementById("ownerRelatedProductsTitle").value; ownerConfig.relatedProductsCount = Number(document.getElementById("ownerRelatedProductsCount").value); saveState(); }
+    function toggleRelatedProductsSection() {
+      ownerConfig.relatedProductsEnabled = !(ownerConfig.relatedProductsEnabled !== false);
+      saveState();
+      syncOwnerInputs();
+      if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+        openProductDetailView(activeDetailProductId, false, true);
+      }
+      showToast(`Related Products section ${ownerConfig.relatedProductsEnabled ? "ON" : "OFF"}`);
+    }
+    function updateRelatedProductsSettings() {
+      ownerConfig.relatedProductsTitle = document.getElementById("ownerRelatedProductsTitle").value;
+      ownerConfig.relatedProductsCount = Number(document.getElementById("ownerRelatedProductsCount").value) || 4;
+      saveState();
+      if (activeDetailProductId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+        openProductDetailView(activeDetailProductId, false, true);
+      }
+    }
     function populateOwnerProductSelects() {
       const bSel = document.getElementById("prodFormBrand"); const cSel = document.getElementById("prodFormCategory");
       if (bSel) bSel.innerHTML = getAllBrands().map(b => `<option value="${b}">${b}</option>`).join("");
       if (cSel) cSel.innerHTML = Object.entries(getCategoryMetaMap()).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
     }
-    function resetOwnerProductForm() { document.getElementById("editProductIdHidden").value = ""; document.getElementById("prodFormName").value = ""; document.getElementById("prodFormImgUrl").value = ""; document.getElementById("prodFormYoutubeUrl").value = ""; document.getElementById("productEditorFormTitle").textContent = "+ Add New Product"; }
+    function resetOwnerProductForm() {
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setV("editProductIdHidden", "");
+      setV("prodFormName", "");
+      setV("prodFormDesc", "");
+      setV("prodFormPrice", "8500");
+      setV("prodFormDiscount", "0");
+      setV("prodFormInStock", "instock");
+      setV("prodFormCustomStockText", "");
+      document.getElementById("prodFormCustomStockText")?.classList.add("hidden");
+      setV("prodFormColors", "");
+      setV("prodFormImgUrl", "");
+      setV("prodFormYoutubeUrl", "");
+      populateOwnerProductSelects();
+      const tEl = document.getElementById("productEditorFormTitle");
+      if (tEl) tEl.textContent = "+ Add New Product";
+    }
     function appendQuickColorToForm(inpId, nameId, hexId) { const n = document.getElementById(nameId).value.trim(); const h = document.getElementById(hexId).value; if (!n) return; const el = document.getElementById(inpId); el.value = (el.value ? el.value + ", " : "") + `${n}:${h}`; document.getElementById(nameId).value = ""; }
     function handleOwnerImageUpload(e, inpId) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { document.getElementById(inpId).value = r.result; }; r.readAsDataURL(f); }
     function saveOwnerProduct() {
-      const name = document.getElementById("prodFormName").value.trim(); if (!name) { showToast("Enter product name"); return; }
-      const editId = document.getElementById("editProductIdHidden").value;
-      const brand = document.getElementById("prodFormBrand").value;
-      const category = document.getElementById("prodFormCategory").value;
-      const originalPriceBDT = Number(document.getElementById("prodFormPrice").value) || 8500;
-      const discountPercent = Number(document.getElementById("prodFormDiscount").value) || 0;
+      const nameEl = document.getElementById("prodFormName");
+      const name = (nameEl?.value || "").trim();
+      if (!name) { showToast("Enter product name"); return; }
+      const editId = (document.getElementById("editProductIdHidden")?.value || "").trim();
+      const allBrands = getAllBrands();
+      const catKeys = Object.keys(getCategoryMetaMap());
+      const brand = (document.getElementById("prodFormBrand")?.value || "").trim() || allBrands[0] || "OMEGA";
+      const category = (document.getElementById("prodFormCategory")?.value || "").trim() || catKeys[0] || "keyboards";
+      const originalPriceBDT = Math.max(0, Number(document.getElementById("prodFormPrice")?.value) || 8500);
+      const discountPercent = Math.min(99, Math.max(0, Number(document.getElementById("prodFormDiscount")?.value) || 0));
       const priceBDT = discountPercent > 0 ? Math.round((originalPriceBDT * (100 - discountPercent)) / 100 / 50) * 50 : originalPriceBDT;
-      const stockStatus = document.getElementById("prodFormInStock").value;
-      const imgUrl = document.getElementById("prodFormImgUrl").value.trim();
-      const colors = (document.getElementById("prodFormColors").value || "Obsidian:#18181B").split(",").map(s => { const [n, h] = s.split(":"); return { name: (n || "Color").trim(), hex: (h || "#FF6B00").trim() }; });
+      const stockStatus = document.getElementById("prodFormInStock")?.value || "instock";
+      const customStockText = (document.getElementById("prodFormCustomStockText")?.value || "").trim();
+      const imgUrl = (document.getElementById("prodFormImgUrl")?.value || "").trim();
+      const existingProd = editId ? catalogProducts.find(x => x.id === editId) : null;
+      const rawColors = (document.getElementById("prodFormColors")?.value || "").trim();
+      const colors = rawColors
+        ? rawColors.split(",").map(s => s.trim()).filter(Boolean).map((s, idx) => {
+            const [n, h] = s.split(":");
+            const cName = (n || "Color").trim();
+            const prev = existingProd?.colors?.find(pc => (pc.name || "").toLowerCase() === cName.toLowerCase()) || existingProd?.colors?.[idx];
+            return { name: cName, hex: (h || "#FF6B00").trim(), image: prev?.image || "", video: prev?.video || "" };
+          })
+        : [];
+      const customImages = imgUrl
+        ? imgUrl.split(/\n|,/).map(u => u.trim()).filter(Boolean)
+        : (existingProd?.customImages ? [...existingProd.customImages] : []);
       const prodObj = {
-        id: editId || ("omg-" + Date.now().toString().slice(-5)),
-        code: brand.slice(0, 3).toUpperCase() + "-" + Math.floor(100 + Math.random() * 899),
-        brand, category, name, priceBDT, originalPriceBDT, discountPercent, rating: "4.9",
-        inStock: stockStatus !== "outofstock", stockStatus, colors,
-        customImages: imgUrl ? [imgUrl] : [],
-        youtubeUrl: document.getElementById("prodFormYoutubeUrl").value.trim(),
-        description: document.getElementById("prodFormDesc").value.trim() || `${name} by ${brand}.`,
-        specs: [{ key: "Brand", val: brand }, { key: "Category", val: category }]
+        id: editId || ("omg-" + Date.now().toString()),
+        code: existingProd?.code || (brand.slice(0, 3).toUpperCase() + "-" + Math.floor(100 + Math.random() * 899)),
+        brand, category, name, priceBDT, originalPriceBDT, discountPercent, rating: existingProd?.rating || "4.9",
+        inStock: stockStatus !== "outofstock", stockStatus, customStockText, colors,
+        customImages,
+        youtubeUrl: (document.getElementById("prodFormYoutubeUrl")?.value || "").trim(),
+        description: (document.getElementById("prodFormDesc")?.value || "").trim() || `${name} by ${brand}.`,
+        specs: existingProd?.specs?.length ? existingProd.specs : [{ key: "Brand", val: brand }, { key: "Category", val: category }],
+        qa: existingProd?.qa || [],
+        reviews: existingProd?.reviews || [],
+        driver: existingProd?.driver || { title: "OMEGA Driver Hub", version: "v1.0.0", os: "Windows 10/11 & macOS 13+", size: "24 MB", notes: "Official firmware & software." },
+        tabsConfig: {
+          specs: { enabled: document.getElementById("prodFormTabEn-specs")?.checked !== false, label: document.getElementById("prodFormTabLbl-specs")?.value.trim() || "Specifications" },
+          details: { enabled: document.getElementById("prodFormTabEn-details")?.checked !== false, label: document.getElementById("prodFormTabLbl-details")?.value.trim() || "Details" },
+          qa: { enabled: document.getElementById("prodFormTabEn-qa")?.checked !== false, label: document.getElementById("prodFormTabLbl-qa")?.value.trim() || "Q&A" },
+          reviews: { enabled: document.getElementById("prodFormTabEn-reviews")?.checked !== false, label: document.getElementById("prodFormTabLbl-reviews")?.value.trim() || "Reviews" },
+          driver: { enabled: document.getElementById("prodFormTabEn-driver")?.checked !== false, label: document.getElementById("prodFormTabLbl-driver")?.value.trim() || "Drivers & Software" }
+        }
       };
-      if (editId) { const idx = catalogProducts.findIndex(x => x.id === editId); if (idx >= 0) catalogProducts[idx] = { ...catalogProducts[idx], ...prodObj }; }
-      else catalogProducts.unshift(prodObj);
-      saveState(); renderProducts(true); renderOwnerProductList(); resetOwnerProductForm(); showToast("Product saved!");
+      if (editId) {
+        const idx = catalogProducts.findIndex(x => x.id === editId);
+        if (idx >= 0) catalogProducts[idx] = { ...catalogProducts[idx], ...prodObj };
+        else catalogProducts.unshift(prodObj);
+      } else {
+        catalogProducts.unshift(prodObj);
+        currentPage = 1;
+      }
+      saveState();
+      renderCatalogCategoryTabs();
+      renderProducts(true);
+      renderOwnerProductList();
+      resetOwnerProductForm();
+      showToast(editId ? "Product updated!" : "New product added!");
     }
     function renderOwnerProductList() {
       const c = document.getElementById("ownerProductsManageList"); if (!c) return;
       const q = (document.getElementById("ownerProductSearchInput")?.value || "").toLowerCase();
       const list = catalogProducts.filter(p => !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q));
       document.getElementById("ownerTotalProductsCount").textContent = catalogProducts.length;
-      c.innerHTML = list.map(p => `<div class="p-2 rounded-lg border theme-border theme-surface flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-bold">${p.name}</span><div class="flex gap-1 shrink-0"><button onclick="editOwnerProduct('${p.id}')" class="px-2 py-0.5 rounded accent-bg font-bold">Edit</button><button onclick="deleteOwnerProduct('${p.id}')" class="px-2 py-0.5 rounded bg-red-600 text-white font-bold">✕</button></div></div>`).join("");
+      c.innerHTML = list.map(p => `<div class="p-2 rounded-lg border theme-border theme-surface flex items-center justify-between gap-2 text-[11px]"><div class="min-w-0 flex-1"><div class="truncate font-bold">${p.name}</div><div class="text-[10px] text-muted-custom">${formatPriceBDT(p.priceBDT)}${p.discountPercent > 0 ? ` <span class="accent-text">(-${p.discountPercent}%)</span>` : ''}</div></div><div class="flex gap-1 shrink-0"><button type="button" onclick="openQuickPriceEditModal('${p.id}')" class="px-2 py-0.5 rounded border theme-border theme-secondary hover-accent font-bold">Price</button><button onclick="editOwnerProduct('${p.id}')" class="px-2 py-0.5 rounded accent-bg font-bold">Edit</button><button onclick="deleteOwnerProduct('${p.id}')" class="px-2 py-0.5 rounded bg-red-600 text-white font-bold">✕</button></div></div>`).join("");
     }
+    
+    function openQuickPriceEditModal(productId) {
+      const p = catalogProducts.find(x => x.id === productId);
+      if (!p) return;
+      const origPrice = p.originalPriceBDT || p.priceBDT || 0;
+      const discPct = p.discountPercent || 0;
+      openInlineQuickEditModal(`Edit Price — ${p.name}`, `
+        <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Regular Price (BDT)</label>
+              <input id="qpOrigPrice" type="number" min="0" value="${origPrice}" class="w-full px-3 py-2 rounded-lg border theme-border theme-secondary focus-accent" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Discount (%)</label>
+              <input id="qpDiscountPct" type="number" min="0" max="99" value="${discPct}" class="w-full px-3 py-2 rounded-lg border theme-border theme-secondary focus-accent" />
+            </div>
+          </div>
+          <button type="button" onclick="saveQuickPriceEdit('${p.id}')" class="w-full py-2.5 rounded-xl accent-bg font-bold uppercase">Save Price</button>
+        </div>
+      `);
+    }
+
+    function saveQuickPriceEdit(productId) {
+      const p = catalogProducts.find(x => x.id === productId);
+      if (!p) return;
+      const origPrice = Math.max(0, Number(document.getElementById("qpOrigPrice")?.value) || 0);
+      const discPct = Math.min(99, Math.max(0, Number(document.getElementById("qpDiscountPct")?.value) || 0));
+      p.originalPriceBDT = origPrice;
+      p.discountPercent = discPct;
+      p.priceBDT = discPct > 0 ? Math.round((origPrice * (100 - discPct)) / 100 / 50) * 50 : origPrice;
+      saveState();
+      closeInlineQuickEditModal();
+      renderProducts(false);
+      renderOwnerProductList();
+      if (activeDetailProductId === productId && !document.getElementById("productDetailView")?.classList.contains("hidden")) {
+        openProductDetailView(productId, false, true);
+      }
+      showToast("Product price updated!");
+    }
+
     function editOwnerProduct(id) {
       const p = catalogProducts.find(x => x.id === id); if (!p) return;
       document.getElementById("editProductIdHidden").value = p.id; document.getElementById("prodFormName").value = p.name;
       document.getElementById("prodFormBrand").value = p.brand; document.getElementById("prodFormCategory").value = p.category;
       document.getElementById("prodFormPrice").value = p.originalPriceBDT || p.priceBDT; document.getElementById("prodFormDiscount").value = p.discountPercent || 0;
-      document.getElementById("prodFormInStock").value = getProductStockState(p); document.getElementById("prodFormDesc").value = p.description || "";
+      const _st = getProductStockState(p); document.getElementById("prodFormInStock").value = _st; const _cst = document.getElementById("prodFormCustomStockText"); if (_cst) { _cst.value = p.customStockText || ""; _cst.classList.toggle("hidden", _st !== "custom"); } document.getElementById("prodFormDesc").value = p.description || "";
+      document.getElementById("prodFormColors").value = (p.colors || []).map(c => `${c.name}:${c.hex}`).join(", ");
       document.getElementById("prodFormImgUrl").value = p.customImages?.[0] || ""; document.getElementById("prodFormYoutubeUrl").value = p.youtubeUrl || "";
+      const tCfg = ensureProductTabsConfig(p);
+      ["specs", "details", "qa", "reviews", "driver"].forEach(k => {
+        const en = document.getElementById(`prodFormTabEn-${k}`);
+        const lbl = document.getElementById(`prodFormTabLbl-${k}`);
+        if (en) en.checked = tCfg[k]?.enabled !== false;
+        if (lbl) lbl.value = tCfg[k]?.label || getDefaultProductTabsConfig()[k].label;
+      });
       document.getElementById("productEditorFormTitle").textContent = `Editing: ${p.name}`;
     }
     function deleteOwnerProduct(id) { catalogProducts = catalogProducts.filter(x => x.id !== id); saveState(); renderProducts(false); renderOwnerProductList(); }
@@ -4372,6 +5528,147 @@
     let toastTimer = null;
     function showToast(msg) { const t = document.getElementById("toast"); document.getElementById("toastMessage").textContent = msg; t.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add("hidden"), 2600); }
 
+
+    const POSITION_STORAGE_KEY = "omega_v38_saved_position";
+    let isRestoringScrollPosition = false;
+    let savePositionTimer = null;
+
+    function captureCurrentPositionState() {
+      const mobileShell = document.getElementById("mobileViewportShell");
+      const detailVisible = !document.getElementById("productDetailView")?.classList.contains("hidden");
+      const win2Visible = !document.getElementById("secondWindowCatalogView")?.classList.contains("hidden");
+      const view = detailVisible ? "product" : (win2Visible ? "second_window" : "home");
+
+      return {
+        view,
+        productId: activeDetailProductId,
+        secondWindow: {
+          active: Boolean(secondWindowState.active),
+          mode: secondWindowState.mode || "tab",
+          title: secondWindowState.title || "",
+          roadmap: secondWindowState.roadmap || [{ label: "Home", action: "home" }]
+        },
+        filters: {
+          activeCategoryFilter,
+          activeBrandFilter,
+          filterMaxPrice,
+          filterDiscountOnly,
+          filterMinDiscount,
+          filterStockStatus,
+          filterMinRating,
+          filterSort,
+          searchQuery,
+          currentPage,
+          secondWindowPage,
+          activeTopTabId,
+          activeHotCircleIdx
+        },
+        scrollY: window.scrollY || window.pageYOffset || 0,
+        scrollX: window.scrollX || window.pageXOffset || 0,
+        shellScrollTop: mobileShell ? mobileShell.scrollTop : 0,
+        hash: window.location.hash || ""
+      };
+    }
+
+    function persistCurrentPositionState() {
+      if (isRestoringScrollPosition) return;
+      try {
+        sessionStorage.setItem(POSITION_STORAGE_KEY, JSON.stringify(captureCurrentPositionState()));
+      } catch (e) {}
+    }
+
+    function schedulePersistPositionState() {
+      if (isRestoringScrollPosition) return;
+      clearTimeout(savePositionTimer);
+      savePositionTimer = setTimeout(persistCurrentPositionState, 80);
+    }
+
+    window.addEventListener("scroll", schedulePersistPositionState, { passive: true });
+    window.addEventListener("beforeunload", persistCurrentPositionState);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") persistCurrentPositionState();
+    });
+
+    function restoreSavedPositionOnRefresh() {
+      let saved = null;
+      try {
+        const raw = sessionStorage.getItem(POSITION_STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      if (!saved) return false;
+
+      isRestoringScrollPosition = true;
+      isRestoringHistoryState = true;
+      try {
+        if (saved.filters) {
+          activeCategoryFilter = saved.filters.activeCategoryFilter ?? "all";
+          activeBrandFilter = saved.filters.activeBrandFilter ?? "all";
+          filterMaxPrice = saved.filters.filterMaxPrice ?? 40000;
+          filterDiscountOnly = Boolean(saved.filters.filterDiscountOnly);
+          filterMinDiscount = saved.filters.filterMinDiscount ?? 0;
+          filterStockStatus = saved.filters.filterStockStatus ?? "all";
+          filterMinRating = saved.filters.filterMinRating ?? 0;
+          filterSort = saved.filters.filterSort ?? "featured";
+          searchQuery = saved.filters.searchQuery ?? "";
+          currentPage = saved.filters.currentPage ?? 1;
+          secondWindowPage = saved.filters.secondWindowPage ?? 1;
+          activeTopTabId = saved.filters.activeTopTabId ?? null;
+          activeHotCircleIdx = saved.filters.activeHotCircleIdx ?? null;
+        }
+
+        if (saved.hash && window.location.hash !== saved.hash) {
+          try { window.history.replaceState(null, "", saved.hash); } catch (e) {}
+        }
+
+        if (saved.view === "product" && saved.productId && catalogProducts.some(p => p.id === saved.productId)) {
+          openProductDetailView(saved.productId, false, true);
+        } else if (saved.view === "second_window" && saved.secondWindow) {
+          secondWindowState = {
+            active: true,
+            mode: saved.secondWindow.mode || "tab",
+            title: saved.secondWindow.title || "Catalog Window",
+            roadmap: saved.secondWindow.roadmap || [{ label: "Home", action: "home" }]
+          };
+          document.getElementById("storefrontMainView")?.classList.add("hidden");
+          document.getElementById("productDetailView")?.classList.add("hidden");
+          document.getElementById("secondWindowCatalogView")?.classList.remove("hidden");
+          renderSecondWindowView();
+        } else {
+          document.getElementById("productDetailView")?.classList.add("hidden");
+          document.getElementById("secondWindowCatalogView")?.classList.add("hidden");
+          document.getElementById("storefrontMainView")?.classList.remove("hidden");
+          renderHeader();
+          renderHotSellCircles();
+          renderProducts(false);
+        }
+
+        const applyScroll = () => {
+          const mobileShell = document.getElementById("mobileViewportShell");
+          if (typeof saved.scrollY === "number") {
+            window.scrollTo(saved.scrollX || 0, saved.scrollY);
+          }
+          if (mobileShell && typeof saved.shellScrollTop === "number") {
+            mobileShell.scrollTop = saved.shellScrollTop;
+          }
+        };
+
+        applyScroll();
+        requestAnimationFrame(() => {
+          applyScroll();
+          setTimeout(() => {
+            applyScroll();
+            isRestoringScrollPosition = false;
+            isRestoringHistoryState = false;
+          }, 120);
+        });
+        return true;
+      } catch (e) {
+        isRestoringScrollPosition = false;
+        isRestoringHistoryState = false;
+        return false;
+      }
+    }
+
     loadState();
     applyThemeVariables();
     renderHeader();
@@ -4381,7 +5678,513 @@
     renderProducts(true);
     renderCartDrawer();
     applyOwnerInlineButtonsVisibility();
-    restoreIndexedDbMedia();
+    const _idbMediaReadyPromise = restoreIndexedDbMedia();
+    const _mobileShellForScroll = document.getElementById("mobileViewportShell");
+    if (_mobileShellForScroll) _mobileShellForScroll.addEventListener("scroll", schedulePersistPositionState, { passive: true });
+    if ("scrollRestoration" in window.history) {
+      try { window.history.scrollRestoration = "manual"; } catch (e) {}
+    }
+    
+    function getProductTabsState(p) {
+      const defaults = {
+        specs: { enabled: true, label: "Specifications" },
+        details: { enabled: true, label: "Details" },
+        qa: { enabled: true, label: "Q&A" },
+        reviews: { enabled: true, label: "Reviews" },
+        driver: { enabled: true, label: "Drivers & Software" }
+      };
+      if (!p) return defaults;
+      if (!p.tabsConfig) p.tabsConfig = defaults;
+      Object.keys(defaults).forEach((k) => {
+        if (!p.tabsConfig[k]) p.tabsConfig[k] = { ...defaults[k] };
+      });
+      return p.tabsConfig;
+    }
+
+    function openProductTabsEditorModal(productId) {
+      const p = catalogProducts.find((x) => x.id === productId);
+      if (!p) return;
+      const cfg = getProductTabsState(p);
+      const keys = [
+        ["specs", "Specifications"],
+        ["details", "Details"],
+        ["qa", "Q&A"],
+        ["reviews", "Reviews"],
+        ["driver", "Drivers & Software"]
+      ];
+      const bodyHtml = `
+        <div class="space-y-2.5">
+          ${keys.map(([k, defLbl]) => `
+            <div class="p-2.5 rounded-xl border theme-border theme-secondary flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 font-bold cursor-pointer shrink-0">
+                <input id="pTabEn-${k}" type="checkbox" ${cfg[k].enabled !== false ? "checked" : ""} class="w-4 h-4 accent-orange-500" />
+                <span>ON</span>
+              </label>
+              <input id="pTabLbl-${k}" type="text" value="${(cfg[k].label || defLbl).replace(/"/g, "&quot;")}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border theme-border theme-surface focus-accent" />
+            </div>
+          `).join("")}
+          <button type="button" onclick="saveProductTabsFromModal('${p.id}')" class="w-full py-2.5 rounded-xl accent-bg font-bold uppercase">Save Tabs</button>
+        </div>
+      `;
+      openInlineQuickEditModal(`Edit Tabs — ${p.name}`, bodyHtml);
+    }
+
+    function saveProductTabsFromModal(productId) {
+      const p = catalogProducts.find((x) => x.id === productId);
+      if (!p) return;
+      const cfg = getProductTabsState(p);
+      ["specs", "details", "qa", "reviews", "driver"].forEach((k) => {
+        const enEl = document.getElementById(`pTabEn-${k}`);
+        const lblEl = document.getElementById(`pTabLbl-${k}`);
+        cfg[k].enabled = enEl ? Boolean(enEl.checked) : true;
+        cfg[k].label = (lblEl && lblEl.value.trim()) ? lblEl.value.trim() : cfg[k].label;
+      });
+      saveState();
+      closeInlineQuickEditModal();
+      openProductDetailView(productId, false, true);
+      showToast("Product tabs updated!");
+    }
+
+    function openProductColorImagesEditorModal(productId) {
+      if (!isOwnerUnlocked) return;
+      const p = catalogProducts.find((x) => x.id === productId);
+      if (!p) return;
+      const colors = Array.isArray(p.colors) && p.colors.length
+        ? p.colors
+        : [{ name: "Standard", hex: "#18181B", image: "", video: "" }];
+      window._editingProductInfo = {
+        name: p.name || "",
+        priceBDT: p.priceBDT || 0,
+        originalPriceBDT: p.originalPriceBDT || p.priceBDT || 0,
+        discountPercent: p.discountPercent || 0,
+        stockStatus: getProductStockState(p),
+        customStockText: p.customStockText || "",
+        description: p.description || ""
+      };
+      window._editingProductImages = Array.isArray(p.customImages) ? [...p.customImages] : [];
+      window._editingProductVideos = Array.isArray(p.customVideos) ? [...p.customVideos] : [];
+      window._editingColorRows = colors.map((c) => ({
+        name: c.name || "Color",
+        hex: c.hex || "#FF6B00",
+        image: c.image || "",
+        video: c.video || ""
+      }));
+      const tCfgInit = ensureProductTabsConfig(p);
+      window._editingProductTabs = {
+        specs: { enabled: tCfgInit.specs.enabled !== false, label: tCfgInit.specs.label || "Specifications" },
+        details: { enabled: tCfgInit.details.enabled !== false, label: tCfgInit.details.label || "Details" },
+        qa: { enabled: tCfgInit.qa.enabled !== false, label: tCfgInit.qa.label || "Q&A" },
+        reviews: { enabled: tCfgInit.reviews.enabled !== false, label: tCfgInit.reviews.label || "Reviews" },
+        driver: { enabled: tCfgInit.driver.enabled !== false, label: tCfgInit.driver.label || "Drivers & Software" }
+      };
+      renderProductColorImagesEditorRows(productId);
+    }
+
+    function renderProductColorImagesEditorRows(productId) {
+      const p = catalogProducts.find((x) => x.id === productId);
+      if (!p) return;
+      const info = window._editingProductInfo || { name: p.name || "", priceBDT: p.priceBDT || 0, originalPriceBDT: p.originalPriceBDT || p.priceBDT || 0, discountPercent: p.discountPercent || 0, stockStatus: getProductStockState(p), description: p.description || "" };
+      const rows = window._editingColorRows || [];
+      const bodyHtml = `
+        <div class="space-y-3 max-h-[62vh] overflow-y-auto pr-1">
+          <div class="p-3 rounded-xl border theme-border theme-secondary space-y-2.5">
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Product Name</label>
+              <input type="text" value="${(info.name || '').replace(/"/g, '&quot;')}" oninput="window._editingProductInfo.name=this.value" placeholder="Product Name..." class="w-full px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-muted-custom uppercase mb-1">Price (BDT)</label>
+                <input type="number" min="0" value="${info.originalPriceBDT || info.priceBDT || 0}" oninput="window._editingProductInfo.originalPriceBDT=Number(this.value)||0" placeholder="Price..." class="w-full px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-muted-custom uppercase mb-1">Discount (%)</label>
+                <div class="flex items-center gap-2">
+                  <input type="number" min="0" max="99" value="${info.discountPercent || 0}" oninput="window._editingProductInfo.discountPercent=Number(this.value)||0" placeholder="Discount %..." class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent" />
+                  <button type="button" onclick="toggleProductPageDiscount(); renderProductColorImagesEditorRows('${p.id}');" class="px-3 py-2 rounded-lg font-mono text-[10px] font-bold uppercase shrink-0 ${ownerConfig.showProductPageDiscount !== false ? 'accent-bg' : 'border theme-border theme-surface text-muted-custom'}">${ownerConfig.showProductPageDiscount !== false ? 'ON' : 'OFF'}</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Stock Availability</label>
+              <select onchange="window._editingProductInfo.stockStatus=this.value; const ct=document.getElementById('pEditCustomStockText'); if(ct) ct.classList.toggle('hidden', this.value!=='custom');" class="w-full px-2.5 py-2 rounded-lg border theme-border theme-surface font-bold focus-accent">
+                <option value="instock" ${info.stockStatus === 'instock' ? 'selected' : ''}>● IN STOCK</option>
+                <option value="outofstock" ${info.stockStatus === 'outofstock' ? 'selected' : ''}>● OUT OF STOCK</option>
+                <option value="blank" ${info.stockStatus === 'blank' ? 'selected' : ''}>○ BLANK</option>
+                <option value="custom" ${info.stockStatus === 'custom' ? 'selected' : ''}>✎ CUSTOM</option>
+              </select>
+              <input id="pEditCustomStockText" type="text" value="${(info.customStockText || '').replace(/"/g, '&quot;')}" oninput="window._editingProductInfo.customStockText=this.value" placeholder="Custom stock text..." class="${info.stockStatus === 'custom' ? '' : 'hidden '}w-full mt-2 px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted-custom uppercase mb-1">Short Description</label>
+              <textarea rows="3" oninput="window._editingProductInfo.description=this.value" placeholder="Short Description..." class="w-full px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent">${(info.description || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+            </div>
+          </div>
+
+          <div class="text-[10px] font-bold uppercase accent-text pt-1">Product Images (Without Color)</div>
+          <div class="p-3 rounded-xl border theme-border theme-secondary space-y-2.5">
+            <div class="flex items-center gap-2">
+              <input id="pStandaloneImgUrlInp" type="text" placeholder="Paste image URL (no color required)..." class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent text-[11px]" />
+              <button type="button" onclick="addStandaloneProductImageUrl('${p.id}')" class="px-3 py-2 rounded-lg accent-bg font-bold text-[10px] uppercase shrink-0">+ Add URL</button>
+              <label class="px-3 py-2 rounded-lg accent-bg font-bold cursor-pointer text-[10px] uppercase shrink-0">
+                📷 Upload
+                <input type="file" accept="image/*" multiple onchange="handleStandaloneProductImageUpload(event, '${p.id}')" class="hidden" />
+              </label>
+            </div>
+            ${(window._editingProductImages || []).length
+              ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                  ${(window._editingProductImages || []).map((imgSrc, iIdx) => `
+                    <div class="relative rounded-lg border theme-border theme-surface p-1.5 flex items-center justify-center h-20">
+                      <img src="${imgSrc}" alt="" class="max-h-full max-w-full object-contain rounded" />
+                      <button type="button" onclick="removeStandaloneProductImage('${p.id}', ${iIdx})" title="Remove image" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">✕</button>
+                    </div>
+                  `).join("")}
+                </div>`
+              : `<div class="text-[10px] text-muted-custom">No standalone images added yet.</div>`}
+          </div>
+
+          <div class="text-[10px] font-bold uppercase accent-text pt-1">Product Videos (Without Color)</div>
+          <div class="p-3 rounded-xl border theme-border theme-secondary space-y-2.5">
+            <div class="flex items-center gap-2">
+              <input id="pStandaloneVidUrlInp" type="text" placeholder="Paste video / YouTube link (no color required)..." class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent text-[11px]" />
+              <button type="button" onclick="addStandaloneProductVideoUrl('${p.id}')" class="px-3 py-2 rounded-lg accent-bg font-bold text-[10px] uppercase shrink-0">+ Add Link</button>
+              <label class="px-3 py-2 rounded-lg accent-bg font-bold cursor-pointer text-[10px] uppercase shrink-0">
+                🎬 Upload
+                <input type="file" accept="video/*" multiple onchange="handleStandaloneProductVideoUpload(event, '${p.id}')" class="hidden" />
+              </label>
+            </div>
+            ${(window._editingProductVideos || []).length
+              ? `<div class="space-y-1.5 pt-1">
+                  ${(window._editingProductVideos || []).map((vidSrc, vIdx) => `
+                    <div class="relative rounded-lg border theme-border theme-surface px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded accent-soft-bg accent-text font-bold text-[10px] shrink-0">▶ Video ${vIdx + 1}</span>
+                        <span class="truncate text-sub">${vidSrc.startsWith('data:') ? 'Uploaded video saved' : vidSrc.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+                      </div>
+                      <button type="button" onclick="removeStandaloneProductVideo('${p.id}', ${vIdx})" title="Remove video" class="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">✕</button>
+                    </div>
+                  `).join("")}
+                </div>`
+              : `<div class="text-[10px] text-muted-custom">No standalone videos added yet.</div>`}
+          </div>
+
+          <div class="text-[10px] font-bold uppercase accent-text pt-1">Product Boxes / Tabs (Edit &amp; ON/OFF)</div>
+          <div class="p-3 rounded-xl border theme-border theme-secondary space-y-2">
+            ${[
+              ["specs", "Specifications"],
+              ["details", "Details"],
+              ["qa", "Q&A"],
+              ["reviews", "Reviews"],
+              ["driver", "Drivers & Software"]
+            ].map(([k, defLbl]) => {
+              const tObj = (window._editingProductTabs && window._editingProductTabs[k]) || { enabled: true, label: defLbl };
+              return `
+                <div class="p-2 rounded-lg border theme-border theme-surface flex items-center justify-between gap-2">
+                  <button type="button" onclick="window._editingProductTabs['${k}'].enabled=!window._editingProductTabs['${k}'].enabled; renderProductColorImagesEditorRows('${p.id}');"
+                    class="px-2.5 py-1 rounded font-mono text-[10px] font-bold uppercase shrink-0 ${tObj.enabled !== false ? 'accent-bg' : 'border theme-border theme-secondary text-muted-custom'}">${tObj.enabled !== false ? 'ON' : 'OFF'}</button>
+                  <input type="text" value="${(tObj.label || defLbl).replace(/"/g, '&quot;')}" oninput="window._editingProductTabs['${k}'].label=this.value" placeholder="${defLbl}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border theme-border theme-secondary focus-accent text-[11px]" />
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="text-[10px] font-bold uppercase accent-text pt-1">Color Variants (Photo &amp; Video)</div>
+          ${rows.map((c, idx) => `
+            <div class="p-3 rounded-xl border theme-border theme-secondary space-y-2">
+              <div class="flex items-center gap-2">
+                <input type="color" value="${c.hex || '#FF6B00'}" onchange="window._editingColorRows[${idx}].hex=this.value" class="w-9 h-9 rounded-lg border theme-border theme-surface cursor-pointer p-0.5 shrink-0" />
+                <input type="text" value="${(c.name || '').replace(/"/g, '&quot;')}" oninput="window._editingColorRows[${idx}].name=this.value" placeholder="Color name..." class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border theme-border theme-surface focus-accent" />
+                <button type="button" onclick="removeEditingColorRow('${p.id}', ${idx})" title="Remove color" class="px-2.5 py-2 rounded-lg bg-red-600 text-white font-bold text-[10px] shrink-0">✕</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="pColorImgInp-${idx}" type="text" value="${(c.image && !c.image.startsWith('data:')) ? c.image.replace(/"/g, '&quot;') : ''}" oninput="window._editingColorRows[${idx}].image=this.value.trim()" placeholder="${c.image && c.image.startsWith('data:') ? 'Uploaded photo saved' : 'Color photo URL or upload...'}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border theme-border theme-surface focus-accent text-[11px]" />
+                <label class="px-2.5 py-1.5 rounded-lg accent-bg font-bold cursor-pointer text-[10px] uppercase shrink-0">
+                  📷 Photo
+                  <input type="file" accept="image/*" onchange="handleColorVariantImageUpload(event, '${p.id}', ${idx})" class="hidden" />
+                </label>
+                ${c.image ? `<button type="button" onclick="window._editingColorRows[${idx}].image=''; renderProductColorImagesEditorRows('${p.id}');" title="Clear photo" class="px-2 py-1.5 rounded-lg border theme-border theme-surface text-red-500 font-bold text-[10px] shrink-0">Clear</button>` : ""}
+              </div>
+              ${c.image ? `<div class="h-16 rounded-lg border theme-border theme-surface p-1 flex items-center justify-center"><img src="${c.image}" alt="" class="max-h-full max-w-full object-contain rounded" /></div>` : ""}
+              <div class="flex items-center gap-2">
+                <input id="pColorVidInp-${idx}" type="text" value="${(c.video && !c.video.startsWith('data:')) ? c.video.replace(/"/g, '&quot;') : ''}" oninput="window._editingColorRows[${idx}].video=this.value.trim()" placeholder="${c.video && c.video.startsWith('data:') ? 'Uploaded video saved' : 'Color video / YouTube URL or upload...'}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border theme-border theme-surface focus-accent text-[11px]" />
+                <label class="px-2.5 py-1.5 rounded-lg accent-bg font-bold cursor-pointer text-[10px] uppercase shrink-0">
+                  🎬 Video
+                  <input type="file" accept="video/*" onchange="handleColorVariantVideoUpload(event, '${p.id}', ${idx})" class="hidden" />
+                </label>
+                ${c.video ? `<button type="button" onclick="window._editingColorRows[${idx}].video=''; renderProductColorImagesEditorRows('${p.id}');" title="Clear video" class="px-2 py-1.5 rounded-lg border theme-border theme-surface text-red-500 font-bold text-[10px] shrink-0">Clear</button>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="flex gap-2 pt-2 border-t theme-border">
+          <button type="button" onclick="addEditingColorRow('${p.id}')" class="px-3.5 py-2.5 rounded-xl border theme-border theme-secondary hover-accent font-bold uppercase text-[11px]">+ Add Color</button>
+          <button type="button" onclick="saveProductColorImagesFromModal('${p.id}')" class="flex-1 py-2.5 rounded-xl accent-bg font-bold uppercase text-[11px]">Save Product</button>
+        </div>
+      `;
+      openInlineQuickEditModal(`Edit Product — ${p.name}`, bodyHtml);
+    }
+
+    function addStandaloneProductImageUrl(productId) {
+      const inp = document.getElementById("pStandaloneImgUrlInp");
+      const url = (inp?.value || "").trim();
+      if (!url) { showToast("Enter an image URL"); return; }
+      window._editingProductImages = window._editingProductImages || [];
+      window._editingProductImages.push(url);
+      renderProductColorImagesEditorRows(productId);
+      showToast("Product image added!");
+    }
+
+    function handleStandaloneProductImageUpload(event, productId) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      window._editingProductImages = window._editingProductImages || [];
+      let loaded = 0;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          window._editingProductImages.push(reader.result);
+          loaded++;
+          if (loaded === files.length) {
+            renderProductColorImagesEditorRows(productId);
+            showToast(`${files.length} image(s) added!`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeStandaloneProductImage(productId, idx) {
+      if (!window._editingProductImages) return;
+      window._editingProductImages.splice(idx, 1);
+      renderProductColorImagesEditorRows(productId);
+    }
+
+    function addStandaloneProductVideoUrl(productId) {
+      const inp = document.getElementById("pStandaloneVidUrlInp");
+      const url = (inp?.value || "").trim();
+      if (!url) { showToast("Enter a video link"); return; }
+      window._editingProductVideos = window._editingProductVideos || [];
+      window._editingProductVideos.push(url);
+      renderProductColorImagesEditorRows(productId);
+      showToast("Product video link added!");
+    }
+
+    function handleStandaloneProductVideoUpload(event, productId) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      window._editingProductVideos = window._editingProductVideos || [];
+      let loaded = 0;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          window._editingProductVideos.push(reader.result);
+          loaded++;
+          if (loaded === files.length) {
+            renderProductColorImagesEditorRows(productId);
+            showToast(`${files.length} video(s) added!`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeStandaloneProductVideo(productId, idx) {
+      if (!window._editingProductVideos) return;
+      window._editingProductVideos.splice(idx, 1);
+      renderProductColorImagesEditorRows(productId);
+    }
+
+    function addEditingColorRow(productId) {
+      window._editingColorRows = window._editingColorRows || [];
+      window._editingColorRows.push({ name: `Color ${window._editingColorRows.length + 1}`, hex: "#FF6B00", image: "", video: "" });
+      renderProductColorImagesEditorRows(productId);
+    }
+
+    function removeEditingColorRow(productId, idx) {
+      if (!window._editingColorRows || window._editingColorRows.length <= 1) {
+        showToast("Keep at least 1 color variant");
+        return;
+      }
+      window._editingColorRows.splice(idx, 1);
+      renderProductColorImagesEditorRows(productId);
+    }
+
+    function handleColorVariantImageUpload(event, productId, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (!window._editingColorRows || !window._editingColorRows[idx]) return;
+        window._editingColorRows[idx].image = reader.result;
+        renderProductColorImagesEditorRows(productId);
+        showToast(`Photo attached to ${window._editingColorRows[idx].name || "color"}!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleColorVariantVideoUpload(event, productId, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (!window._editingColorRows || !window._editingColorRows[idx]) return;
+        window._editingColorRows[idx].video = reader.result;
+        renderProductColorImagesEditorRows(productId);
+        showToast(`Video attached to ${window._editingColorRows[idx].name || "color"}!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductColorImagesFromModal(productId) {
+      const p = catalogProducts.find((x) => x.id === productId);
+      if (!p) return;
+      const info = window._editingProductInfo || {};
+      const newName = (info.name || "").trim();
+      if (newName) p.name = newName;
+      if (info.originalPriceBDT !== undefined) {
+        const origPrice = Math.max(0, Number(info.originalPriceBDT) || 0);
+        const discPct = Math.min(99, Math.max(0, Number(info.discountPercent) || 0));
+        p.originalPriceBDT = origPrice;
+        p.discountPercent = discPct;
+        p.priceBDT = discPct > 0 ? Math.round((origPrice * (100 - discPct)) / 100 / 50) * 50 : origPrice;
+      }
+      if (info.stockStatus === "instock" || info.stockStatus === "outofstock" || info.stockStatus === "blank" || info.stockStatus === "custom") {
+        p.stockStatus = info.stockStatus;
+        p.inStock = info.stockStatus !== "outofstock";
+        if (info.customStockText !== undefined) p.customStockText = String(info.customStockText).trim();
+      }
+      if (typeof info.description === "string") {
+        p.description = info.description.trim();
+      }
+      const rows = (window._editingColorRows || []).map((c) => ({
+        name: (c.name || "Color").trim(),
+        hex: (c.hex || "#FF6B00").trim(),
+        image: (c.image || "").trim(),
+        video: (c.video || "").trim()
+      }));
+      if (!rows.length) {
+        showToast("Add at least one color");
+        return;
+      }
+      p.customImages = (window._editingProductImages || []).map((u) => (u || "").trim()).filter(Boolean);
+      p.customVideos = (window._editingProductVideos || []).map((u) => (u || "").trim()).filter(Boolean);
+      p.colors = rows;
+      if (window._editingProductTabs) {
+        const tCfgSave = ensureProductTabsConfig(p);
+        ["specs", "details", "qa", "reviews", "driver"].forEach((k) => {
+          if (window._editingProductTabs[k]) {
+            tCfgSave[k].enabled = window._editingProductTabs[k].enabled !== false;
+            tCfgSave[k].label = (window._editingProductTabs[k].label || "").trim() || getDefaultProductTabsConfig()[k].label;
+          }
+        });
+      }
+      saveState();
+      closeInlineQuickEditModal();
+      renderProducts(false);
+      openProductDetailView(productId, false, true);
+      showToast("Product updated!");
+    }
+
+    restoreSavedPositionOnRefresh();
+  </script>
+
+  <!-- FULL VIEW IMAGE LIGHTBOX MODAL -->
+  <style>
+    #imageFullViewModal {
+      opacity: 0;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #imageFullViewModal.fv-open {
+      opacity: 1;
+    }
+    #imageFullViewModal #imageFullViewContent {
+      transform: scale(0.86) translateY(16px);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    #imageFullViewModal.fv-open #imageFullViewContent {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    #imageFullViewModal #imageFullViewCloseBtn {
+      transform: scale(0.8) rotate(-45deg);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background-color 0.2s ease;
+    }
+    #imageFullViewModal.fv-open #imageFullViewCloseBtn {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    #imageFullViewModal.fv-closing {
+      opacity: 0;
+    }
+    #imageFullViewModal.fv-closing #imageFullViewContent {
+      transform: scale(0.9) translateY(10px);
+      opacity: 0;
+    }
+    #imageFullViewModal.fv-closing #imageFullViewCloseBtn {
+      transform: scale(0.8) rotate(45deg);
+      opacity: 0;
+    }
+  </style>
+  <div id="imageFullViewModal" onclick="if(event.target===this) closeImageFullView()" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+    <button id="imageFullViewCloseBtn" type="button" onclick="closeImageFullView()" aria-label="Close full view" class="fixed top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center text-lg font-bold">✕</button>
+    <div id="imageFullViewContent" class="max-w-[95vw] max-h-[90vh] flex items-center justify-center"></div>
+  </div>
+  <script>
+    let _fullViewCloseTimer = null;
+    function openImageFullView() {
+      const modal = document.getElementById("imageFullViewModal");
+      const content = document.getElementById("imageFullViewContent");
+      const stage = document.querySelector("#detailMainStage .detail-inner-media");
+      if (!modal || !content || !stage) return;
+      const img = stage.querySelector("img");
+      const vid = stage.querySelector("video");
+      const iframe = stage.querySelector("iframe");
+      const svg = stage.querySelector("svg");
+      if (img) {
+        content.innerHTML = `<img src="${img.src}" alt="${(img.alt || '').replace(/"/g, '&quot;')}" class="max-w-[95vw] max-h-[90vh] object-contain rounded-xl shadow-2xl" />`;
+      } else if (vid) {
+        content.innerHTML = `<video src="${vid.currentSrc || vid.src}" controls autoplay loop playsinline class="max-w-[95vw] max-h-[90vh] object-contain rounded-xl shadow-2xl"></video>`;
+      } else if (iframe) {
+        content.innerHTML = `<div class="w-[90vw] max-w-4xl aspect-video"><iframe src="${iframe.src}" class="w-full h-full rounded-xl shadow-2xl" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      } else if (svg) {
+        const clone = svg.cloneNode(true);
+        clone.setAttribute("class", "w-[85vw] max-w-3xl h-auto drop-shadow-2xl");
+        content.innerHTML = "";
+        content.appendChild(clone);
+      } else {
+        return;
+      }
+      if (_fullViewCloseTimer) {
+        clearTimeout(_fullViewCloseTimer);
+        _fullViewCloseTimer = null;
+      }
+      modal.classList.remove("hidden", "fv-closing");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          modal.classList.add("fv-open");
+        });
+      });
+    }
+    function closeImageFullView() {
+      const modal = document.getElementById("imageFullViewModal");
+      const content = document.getElementById("imageFullViewContent");
+      if (!modal || modal.classList.contains("hidden")) return;
+      modal.classList.remove("fv-open");
+      modal.classList.add("fv-closing");
+      if (_fullViewCloseTimer) clearTimeout(_fullViewCloseTimer);
+      _fullViewCloseTimer = setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex", "fv-closing");
+        if (content) content.innerHTML = "";
+        _fullViewCloseTimer = null;
+      }, 280);
+    }
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeImageFullView();
+    });
   </script>
 </body>
 </html>
@@ -4397,5 +6200,44 @@ Displaying omega-71-v2.html.
 
 Displaying omega-72-v7-review.html.
 
-omega-72-v8-review.html
-Displaying omega-72-v8-review.html.
+omega-72-v9-review.html
+Displaying omega-72-v9-review.html.
+
+review.html
+Displaying review.html.
+
+Displaying review.html.
+
+Displaying review.html.
+
+review.html
+Displaying review.html.
+
+review.html
+Displaying review.html.
+
+Displaying review.html.
+
+Displaying review.html.
+
+Displaying review.html.
+
+review.html
+Displaying review.html.
+
+review-v2.html
+Displaying review-v2.html.
+
+Displaying omega-72_6-review.html.
+
+Displaying omega-72_8-updated.html.
+
+Displaying omega-72_11-review.html.
+
+omega-73.html
+Displaying omega-73.html.
+
+omega-72_2-v2.html
+Displaying omega-72_2-v2.html.
+
+Displaying omega-72-review.html.
